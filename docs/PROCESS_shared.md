@@ -6,6 +6,8 @@
 >
 > It assumes an agent that has a persistent machine (a Linux box or similar) where it can run Python and git, plus web search and fetch, scheduled tasks, an email inbox (or a draft-and-approve flow), and a GitHub account. Swap in your own platform's equivalents where they differ.
 
+*Snapshot: updated 29 November 2026, after six production issues (four of them with the combined method). This version is written as **complete rebuild instructions for an agent with zero context**. New since the 9 Nov version: a folder-naming warning (§3), a canonical provenance schema (§17), a tested per-issue records script and email-body template (§9.3, §12.1), the archive-build root rule (§12.2), section-name stability (§12.3), the scheduled-run hand-off pattern (§10), known failure modes (§21), a porting capability map (§22), a quick-start checklist (§23), troubleshooting (§24) and a feedback-routine template (Appendix E). Starter code for all of it is in [`tools/`](../tools/); it is the original setup's code with addresses and private project details removed, but it still carries that setup's field-specific queries, names, URLs, section titles, tag vocabularies and design, so replace those with your own.*
+
 ---
 
 ## Contents
@@ -29,10 +31,15 @@
 18. [Cost and usage](#18-cost-and-usage)
 19. [Step-by-step setup](#19-step-by-step-setup)
 20. [Weekly run checklist](#20-weekly-run-checklist)
-21. [Appendix A: brief template](#appendix-a-brief-template)
-22. [Appendix B: routine prompt template](#appendix-b-routine-prompt-template)
-23. [Appendix C: query-group config template](#appendix-c-query-group-config-template)
-24. [Appendix D: privacy and safety rules](#appendix-d-privacy-and-safety-rules)
+21. [Known failure modes and fixes](#21-known-failure-modes-and-fixes)
+22. [Porting to another agent or platform](#22-porting-to-another-agent-or-platform)
+23. [Quick-start checklist](#23-quick-start-checklist)
+24. [Troubleshooting](#24-troubleshooting)
+25. [Appendix A: brief template](#appendix-a-brief-template)
+26. [Appendix B: routine prompt template](#appendix-b-routine-prompt-template)
+27. [Appendix C: query-group config template](#appendix-c-query-group-config-template)
+28. [Appendix D: privacy and safety rules](#appendix-d-privacy-and-safety-rules)
+29. [Appendix E: feedback routine prompt template](#appendix-e-feedback-routine-prompt-template)
 
 ---
 
@@ -85,6 +92,8 @@
 
 Pick one root folder on the agent's machine (`<ROOT>`, e.g. `/workspace/newsletter`) and keep this layout. Scripts should read the root from one constant or environment variable.
 
+> **Folder-name warning (learned in production).** Some agent platforms periodically replace the agent's machine and treat certain folder names as disposable build output. On the original platform, a refresh deleted the contents of every folder named `build`, `dist`, `out`, `coverage` or `target`, dot-named caches (`.cache`, `.next`, …) and a few tool folders. That one refresh wiped the archive build script and every past issue's build folder. Rules: (1) never keep state or the only copy of a script in a folder with one of those names; (2) keep the **canonical copy of every script in git** (the site repo's `tools/` folder) and copy it into working folders at the start of each run; (3) treat `pipeline/out/` as disposable (it is regenerated each week; copy anything you want to keep into `runs/<date>/`). The layout below already uses safe names. Find out what your own platform wipes.
+
 | Path | What it is |
 |---|---|
 | `<ROOT>/brief.md` | **The private brief, the source of truth** (§4, template in Appendix A). |
@@ -92,13 +101,15 @@ Pick one root folder on the agent's machine (`<ROOT>`, e.g. `/workspace/newslett
 | `<ROOT>/sent-log.md` | Every item ever sent, with link and date. Used to avoid repeats. |
 | `<ROOT>/catchup-log.jsonl` | Every Catch-up paper ever shown or known to the reader (§8). |
 | `<ROOT>/docs/routine-prompt.txt` | A saved copy of the scheduled routine prompt (Appendix B). |
-| `<ROOT>/pipeline/` | The database sweep scripts and `queries.json`. Outputs go to `pipeline/out/<end-date>/`. |
-| `<ROOT>/issue-<nnn>/build/` | Each week's build folder: `content.py` + renderer scripts. Copy from the newest previous issue. Outputs: `issue-<nnn>-full.html`, `issue-<nnn>-compact.html`, `issue-<nnn>.txt`. |
+| `<ROOT>/pipeline/` | The database sweep scripts and `queries.json`. Outputs go to `pipeline/out/<end-date>/` (disposable; regenerated each week). |
+| `<ROOT>/issue-template/` | Working copy of the issue-build scripts and templates, copied from `site/tools/issue-build/`. |
+| `<ROOT>/issues-src/<nnn>/` | Each week's build folder (deliberately not named `build`): `content.py` + renderer scripts. Copy from the template or the newest previous issue. Outputs: `issue-<nnn>-full.html`, `issue-<nnn>-compact.html`, `issue-<nnn>.txt`. |
 | `<ROOT>/runs/<date>/` | Per-week bookkeeping: `provenance.json`, the archive-row script and its output, and `email/` (subject, plain-text body, compact HTML). |
 | `<ROOT>/archive/items.jsonl` | The archive database (append-only JSON lines). |
 | `<ROOT>/archive/shortlist.jsonl` | Optional shortlist database, kept separate from the archive. |
-| `<ROOT>/build/` | `build_archive_site.py`, `tag_map.json`, favicon generator. |
+| `<ROOT>/archive-tools/` | Working copy of `build_archive_site.py`, `tag_map.json`, favicon generator (copied from `site/tools/archive/`; must sit one folder below `<ROOT>`, §12.2). |
 | `<ROOT>/site/` | Local clone of the public GitHub Pages repo. |
+| `<ROOT>/site/tools/` | **Canonical copies of every script** (pipeline, issue-build, archive) and the sanitised brief, in git so a machine refresh cannot lose them. |
 
 ## 4. The brief
 
@@ -260,6 +271,7 @@ Recommendation: **start with B** (cheap and broad), add A as a gap-filling pass,
   - **"Buzz this week"**, from the chatter data, only when there is real buzz
 - **"Best reviews of the week" is second-to-last:** 2–5 reviews, perspectives or meta-analyses published that week. Each gets its scope, key takeaways, caveats (narrative vs systematic, the authors' own stake) and "Why it matters for you". If there are none, say so in one line.
 - **"Catch-up" is always last** (§8).
+- **Decide: an always-on "Datasets and tools" section.** The original reader chose to make it always present (with a one-line "quiet week" note when empty) and the single home for every new tool, toolbox, code or dataset release, rather than scattering them across topic sections. It made the releases easy to find and the archive tab useful.
 - Sections are fluid: drop empty ones, and say plainly when one is quiet. A genuinely quiet week still gets a shorter edition.
 
 ### 7.3 Choose your sections
@@ -348,7 +360,11 @@ A fixed final section, so the reader doesn't miss the field's critical older pap
 - `render.py`: writes full HTML, compact HTML (via `compact.py`) and plain text. It writes to the absolute `OUT_*` paths, so **change them before testing a template**, or you will overwrite a real issue.
 - A style module: section → header style mapping, sign-off name, feedback addresses (keep real addresses out of any public copy).
 - `check_issue.py` pre-send checks: compact size ≤80 KB, Best reviews present, Catch-up present and last, banned-voice words absent, plus any design rules you want enforced (e.g. no light backgrounds in a dark theme, no unwanted scripts or characters).
-- Each week, copy the **newest** build folder to `issue-<nnn>/build/`, write a new `content.py`, render, check.
+- Each week, copy the **newest** build folder to `issues-src/<nnn>/`, write a new `content.py`, render, check.
+- **Testing safety:** the template's `OUT_*` should default to a scratch path such as `/tmp/<prefix>-template-test/`. In production an agent testing the template once rebuilt a real issue's local files over the originals. Never run `render.py` in a past issue's folder.
+- **Empty sections are not rendered.** If a section that `check_issue.py` requires (e.g. Best reviews) has no items, give it a one-line "quiet this week" item rather than leaving it empty, or the check fails.
+- **Email body template:** keep a plain-text skeleton of the condensed email body (`email_body_template.txt` in `tools/issue-build/`) and fill it each week from `content.py`, so the body is consistent and easy to read in a plain-text draft.
+- **Records script:** one per-issue script writes the archive rows, `provenance.json`, the catch-up log lines and the sent-log block in one run (`build_records_template.py`, §12.1). Run it once per issue, with `--dry-run` first.
 
 ## 10. Sending the email
 
@@ -366,6 +382,12 @@ A fixed final section, so the reader doesn't miss the field's critical older pap
 - **Chat note after the run:** say the issue is live and the draft is ready (or what blocked it), give the link, and add a 2–3 line summary including how many items each method found (A-only / B-only / both). Add the usage flag only if triggered (§18), and the gap-check question on the first issue of the month (§8).
 - **After the send:** mark the issue SENT in the sent-log with the date and time.
 - Never send to additional addresses unless the reader asks.
+
+**The hand-off pattern (when the scheduled run cannot send).** On the original platform the scheduled routine ran as an isolated sub-agent with no send tool and no way to show an approval card. It did everything up to the email, then **handed off** to the main chat agent with: the recipient, the subject, the path of the plain-text body file, the web link and the chat note. The main agent then raised the draft/approval card with that plain-text body, unedited, and the reader pressed Send. Things to know:
+- The email goes out when the reader acts (2–4 hours after the scheduled time in production), not at the scheduled time. If the card is never pressed, no email goes out: in production one issue was published on the web but its email was never sent.
+- So the sent-log is written by the run with `EMAIL STATUS: SEND PENDING`, and only changed to `SENT <date> ~<time>` after the reader actually presses Send. A still-pending issue can be offered again in the next chat note.
+- Save the email files per issue (`runs/<date>/email/`: `subject.txt`, the plain-text body, the compact HTML) so the main agent, or a person, can send them later.
+- **Decide:** approval-based sending (safer, slower) vs unattended direct sending (needs the reader's agreement and a sender account the agent controls).
 
 ## 11. Publishing on GitHub Pages
 
@@ -416,7 +438,19 @@ Lesson learned: keep each concept in its own field. Production once stored publi
 
 Write the rows with a small per-issue script that imports that week's `content.py`, strips links/HTML to plain text, merges a per-item metadata table (type, tags, found_by, etc.), saves the rows to `runs/<date>/records.json`, and appends the new ones.
 
-### 12.2 Build: `build/build_archive_site.py` (safe to rerun)
+**Keep the Catch-up fields complete and the same every week.** In production, three different weeks wrote Catch-up rows three different ways (one week with the full field set, two with none of the extra fields, one with the area in `topics` and only a URL in `since_then`). That makes the rows hard to filter later. Write `catchup: true`, `interest_area`, `since_then` (the plain-text sentence including its DOI), `reading_level` and `code_data` (if any) on every Catch-up row, and never rewrite old rows unless the reader asks for a backfill (back up the file first).
+
+**Per-issue records script.** [`tools/issue-build/build_records_template.py`](../tools/issue-build/build_records_template.py) is a tested generic version. A helper `R(section, title, authors, venue, pub, doi, itype, …, found_by, url=None, **kw)` fills `issue`, `issue_date`, `url` (`https://doi.org/<doi>` when blank) and `verified: true`. The script then does four jobs: (1) appends the rows to `items.jsonl`, skipping any whose lower-cased DOI or title already exists; (2) writes the canonical `provenance.json` (§17), with counts computed from the rows; (3) appends one line per Catch-up paper to `catchup-log.jsonl`; (4) appends the sent-log block with `EMAIL STATUS: SEND PENDING`. Edit `ROOT` and the paths to your layout (the original wrote to `ab/<date>/`; this document uses `runs/<date>/`). Run it with `--dry-run` first, then **once** (a second run duplicates the log blocks; the archive rows are protected by the dedupe).
+
+### 12.2 Build: `archive-tools/build_archive_site.py` (safe to rerun)
+**Root rule.** Have the script derive its root from its own location, e.g. `ROOT = Path(__file__).resolve().parent.parent`, and read `ROOT/archive/*.jsonl` and `ROOT/site/issues/`, writing `ROOT/site/archive/…`. Then it **must sit exactly one folder below `<ROOT>`**. The canonical copy in the repo (`site/tools/archive/`) sits deeper, so running it in place fails (it looks for `site/tools/archive/items.jsonl`). Copy it into the working folder first:
+```bash
+mkdir -p <ROOT>/archive-tools && cp <ROOT>/site/tools/archive/* <ROOT>/archive-tools/ \
+  && python3 <ROOT>/archive-tools/build_archive_site.py
+```
+(Alternatively, make the root an environment variable or a `--root` argument.)
+
+It:
 - Reads `items.jsonl`, drops test rows and duplicates, and writes `site/archive/items.json`. Builds the shortlist (if any) separately.
 - Adds `issue_url` (`../issues/<nnn>.html#sNN`, using section anchors parsed from the published issue), `id`, a derived `relevance` (from section priority + core-topic hits; a stored value wins).
 - Adds `similar` (top 6 by plain-Python TF-IDF cosine over title, summary, notes and up-weighted tags) and `similar_w` (the scores).
@@ -427,6 +461,7 @@ Write the rows with a small per-issue script that imports that week's `content.p
 ### 12.3 Archive website (`archive/index.html`, plain HTML/JS, no build step)
 - **Browsing:**
   - tabs by section (a `SECTIONS` list of `[title, label, …]` in the page; a tab appears once that section has items; include Best reviews and Catch-up)
+- **Keep section names stable, or alias them.** Tabs, the relevance-by-section sets and the `#sNN` issue-link anchors all key on the exact `section` string. In production three section names written by single issues ("… and methods" instead of "… and dynamics", a shortened "Best reviews", and a one-off name for the wildcards section) got no tab, the lowest relevance and no anchor. Fix options: (a) add aliases to the page's `SECTIONS` list and the build's relevance sets; (b) normalise section names in the build (a `section_alias` map); (c) one-off rewrite of the old rows (back up first). Prevent it by listing the exact section titles in the brief and having `check_issue.py` reject unknown titles.
   - always-visible chip rows for your key facets (e.g. entity, method, population, stage, publication status), OR within a row and AND across rows
   - a small publication-status badge on each card
   - collapsible filters (method, population, month, venue, issue, relevance)
@@ -492,7 +527,7 @@ Feedback reaches the agent in four ways:
 **Automation:** create an **inbox-triggered routine** on the agent's inbox, filtered to the reader's addresses, whose instructions are the list above.
 
 ## 17. Logs
-- **`sent-log.md`:** one block per edition: `## Issue #<nnn> (built <date>; coverage <window>; published <link>; EMAIL STATUS: <DRAFT READY | SENT <date> <time>>)`, then `- Subject: …`, then one line per item: `- [<nnn>|<found_by>] Title — URL — date`. Read it before choosing items; update the status once actually sent.
+- **`sent-log.md`:** one block per edition, written by the records script: `## Issue #<nnn> — <Day D Mon YYYY> (coverage <window>)`, then `EMAIL STATUS: SEND PENDING (draft prepared; web: <link>)`, then `- Subject: …`, then one line per item: `- [<nnn>|<found_by>] Title (venue, date). — URL` (Catch-up lines use `CU` instead of the found_by value). After the reader actually sends, change the status line to `EMAIL STATUS: SENT <date> ~<time> <timezone> from <SENDER_INBOX> to <RECIPIENT_EMAIL> via <how>`. Read the log before choosing items. (Earlier production weeks used a one-line header with the status in brackets; either works if you are consistent.)
 - **`catchup-log.jsonl`:** one line per Catch-up paper: `{"date": "<YYYY-MM-DD>", "doi": "10.xxxx/...", "title": "...", "year": 2018, "interest_area": "<AREA>", "issue": "<nnn>"}`. Papers the reader already knows: add `"known": true`.
 - **`runs/<date>/provenance.json`:**
   ```json
@@ -501,7 +536,7 @@ Feedback reaches the agent in four ways:
    "note": "What each method supplied; notable single-method finds; items surfaced but excluded and why; chatter summary.",
    "items": [{"section": "...", "title": "...", "doi": "...", "url": "...", "found_by": "B"}]}
   ```
-  `items` holds weekly items only; Catch-up papers are counted but have no `found_by`.
+  `items` holds weekly items only; Catch-up papers are counted but have no `found_by`. **Use exactly this shape every week**: in production the shape drifted (four shapes in four weeks: counts missing, keyed `B`/`A`/`AB`, extra top-level keys), which made later comparisons awkward. When reading old files, recompute counts from `items`.
 - **Special editions** (optional): occasional on-request editions in a different style, e.g. a deep catch-up on one interest area.
 
 ## 18. Cost and usage
@@ -518,19 +553,20 @@ Feedback reaches the agent in four ways:
 What you need: an agent with a persistent Linux machine (Python 3.10+, git, headless Chrome for JS-only sites), web search/fetch, scheduled tasks, an email inbox it can send or draft from, an inbox-triggered task for feedback, and a GitHub account.
 
 1. **Brief.** Fill in Appendix A with the reader → `<ROOT>/brief.md`. Create `preferences.md` (sections: Liked, Not interested, Derived rules), an empty `sent-log.md` and an empty `catchup-log.jsonl`.
-2. **Layout.** Create `<ROOT>/{pipeline,build,archive,docs,runs}` and an `issue-template/build/` folder.
+2. **Layout.** Create `<ROOT>/{pipeline,archive-tools,archive,docs,runs,issues-src,issue-template}` and an `issue-template/` folder.
 3. **Pipeline.** Write or adapt `fetch_candidates.py` (sources in §5.1), `chatter.py` and `queries.json` (Appendix C). Set the contact email via an environment variable.
-4. **Issue build.** Write `content_template.py`, `render.py`, `compact.py`, a style module and `check_issue.py` (§9.3) with your own design.
+4. **Issue build.** Write `content_template.py`, `render.py`, `compact.py`, a style module, `check_issue.py`, `build_records_template.py` and `email_body_template.txt` (§9.3, §12.1) with your own design, or adapt the copies in `tools/issue-build/`. Commit the canonical copies to `site/tools/`.
 5. **Site repo.** Create a public repo, enable Pages (main, root), add `index.html` (with the issue-list marker), `robots.txt`, `noindex` tags, the archive pages, and favicons. Clone it to `<ROOT>/site`.
 6. **Archive.** Start with empty `items.jsonl` (and `shortlist.jsonl`); write `build_archive_site.py` and `tag_map.json` (§12.2); run it once.
 7. **Sync (optional).** Create the orphan branch (§15), and have the reader connect each device with a fine-grained token in the browser only.
 8. **Test.** Run the pipeline for last week and check that `stats.json` shows no failures. Fill a test `content.py` (with test output paths), render, and run `check_issue.py`.
 9. **Schedule.** Create the weekly routine with the prompt in Appendix B, starting 20–60 min before the send time.
-10. **Feedback routine.** Create the inbox-triggered routine (§16).
+10. **Feedback routine.** Create the inbox-triggered routine (§16; prompt template in Appendix E). Save both routine prompts into `docs/` (the platform's settings may be the only other copy).
 11. **First run.** Watch it end to end: sweep → web pass → Catch-up → merge/verify → build → provenance → archive + catchup-log → publish → email draft → chat note → sent-log after send. Then record the usage baseline.
 12. **Iterate.** After 2–3 issues, revisit the brief, the query weights and the section list with the reader.
 
 ## 20. Weekly run checklist
+- [ ] Copy the canonical scripts from `site/tools/` into the working folders if missing (a machine refresh may have wiped them).
 - [ ] Read the latest `brief.md`, `preferences.md`, `sent-log.md` and `catchup-log.jsonl`.
 - [ ] Run the database sweep and chatter for the window; check `stats.json` for failures.
 - [ ] Do the web pass, including any mandatory sources.
@@ -539,12 +575,104 @@ What you need: an agent with a persistent Linux machine (Python 3.10+, git, head
 - [ ] Write `content.py` from the newest build: Best reviews second-to-last, Catch-up last, "Why it matters for you" on every paper, your voice.
 - [ ] Render full + compact + text; run `check_issue.py` (compact <80 KB).
 - [ ] Save `provenance.json` with `found_by`.
-- [ ] Append archive rows (found_by on weekly items; Catch-up fields on Catch-up rows; stage and pub_status separate) and 5 `catchup-log.jsonl` lines.
+- [ ] Run the records script (`--dry-run`, then once): archive rows (found_by on weekly items; the full Catch-up field set on Catch-up rows; stage and pub_status separate), `provenance.json`, 5 `catchup-log.jsonl` lines, the sent-log block (SEND PENDING).
 - [ ] In `site/`: `git pull --rebase`, add the issue page, update `index.html`, rebuild the archive, commit, push `main`. No force-push; never touch the sync branch.
 - [ ] Prepare the email (draft for approval, or send): condensed body + web link.
-- [ ] Write the sent-log block; mark it SENT after the actual send.
+- [ ] Mark the sent-log block SENT only after the actual send (hand-off pattern, §10).
 - [ ] Check usage; flag only if ~2× baseline.
 - [ ] Chat note: status, link, per-method counts; gap check on the first issue of the month.
+
+## 21. Known failure modes and fixes
+
+These all happened in production. Each has a fix that is cheap to build in from day one.
+
+| # | Failure | What happened | Fix / prevention |
+|---|---|---|---|
+| 1 | **Machine refresh wipes folders** | The platform replaced the agent's machine; every folder named `build`/`out`/`dist`/… lost its contents, including the archive build script and all past issue build folders. The weekly run could not find the archive script. | Canonical scripts in git (`site/tools/`); copy them in at the start of each run; safe folder names (§3). The run restored the script from the repo copy and carried on. |
+| 2 | **Old renderer drops new fields** | The first issue's renderer predated the `extra` meta rows; a run that copied it would silently lose Catch-up's Since then / Reading level / Code/data rows. | Always start each week from the canonical template in `tools/` (or the newest issue), never the oldest. |
+| 3 | **Test overwrote a real issue** | A template test wrote to a real issue's absolute `OUT_*` paths. | Template defaults to `/tmp`; never render in a past issue's folder. |
+| 4 | **Scheduled run cannot send** | The routine had no send tool; email depends on the reader pressing Send; one issue's email was never sent. | Hand-off pattern and SEND PENDING status (§10); offer unsent issues again. |
+| 5 | **Section-name drift** | Off-list section titles got no archive tab, no relevance boost and no anchor. | Fixed list of titles in the brief, aliases in the archive, `check_issue.py` check (§12.3). |
+| 6 | **Schema drift** | `provenance.json` had four different shapes in four weeks; Catch-up rows three. | One records script that writes the canonical shapes (§12.1, §17); when reading old files, recompute counts from `items`. |
+| 7 | **"Most-read" ranking empty early in the month** | A tracker that only ranks items ≥15 days online has nothing for the new month in its first two weeks. | Rank the current *and* previous month and keep each item's best rank; say which month's list a pick came from. |
+| 8 | **Bot checks and rate limits** | Some publisher sites block plain fetches; preprint PDFs return 429; one social API's public host returned 403 while another host worked; some funding portals are JS-only. | Headless Chrome for publishers, full-text HTML instead of PDFs, the working API host, the portals' JSON data files (§5.5). Retry with backoff; cap `Retry-After` waits. |
+| 9 | **Thin social buzz** | Most weeks only a handful of ~45 checked papers had any social posts. | One honest line, or fold it into the intro; never inflate. |
+| 10 | **Acronym collisions** | Field acronyms that mean something else in other fields flooded the candidates. | `acronym_negations` in `queries.json`; the agent discards obvious noise. |
+| 11 | **Compact email near the size limit** | One compact build came within 1 KB of the 80 KB limit. | `check_issue.py` blocks it; shorten short items in the compact build. |
+| 12 | **Gimmick voice** | A test edition in a jokey "bro" voice was rejected outright. | Ban rejected voices in the brief and in `check_issue.py`'s word list. |
+
+## 22. Porting to another agent or platform
+
+### 22.1 Capability map
+
+| Capability the system needs | What it does | Options |
+|---|---|---|
+| Persistent machine | holds the brief, logs, pipeline, archive data and the git clone | a persistent VM/container/workspace with Python 3.10+, git, headless Chrome; keep state out of disposable folders and in git |
+| Scheduler | starts the weekly run | the platform's scheduled tasks/routines; cron + a CLI agent; CI (e.g. GitHub Actions) calling an LLM API. Use a time-zone-aware schedule (DST) and start 20–60 min early |
+| Sub-agents (optional) | the scheduled run often runs as an isolated sub-agent | sub-agents/tasks in your framework, or one agent doing everything |
+| Send path | delivers the email | (a) approval card/draft the reader presses Send on (§10 hand-off), (b) a provider draft (Gmail/Outlook) plus a notification, (c) direct send via SMTP/API from a dedicated sender, only with the reader's agreement |
+| Agent inbox | sender address; receives replies, preference and request emails | a dedicated mailbox the agent can read (IMAP/API). Update every `mailto:` in the site pages to it |
+| Inbox trigger | runs the feedback routine when mail arrives | the platform's email-triggered routine; a mail webhook (provider push, mail-routing service, automation tool); or an hourly poll filtered to the reader's addresses |
+| Chat surface | instructions from the reader, the weekly chat note, gap-check answers | the agent's own app, or a Slack/Telegram/Discord bot |
+| Memory (optional) | standing preferences | not required: the brief is the source of truth. If the agent has memory, store "read brief.md before any newsletter work" |
+| Git credential | pushes to `main` | a CLI login on the machine, deploy key, fine-grained token in the platform's secret store, or a GitHub App. Never in the repo |
+| Static hosting | issues, archive, graph, search, sync | GitHub Pages (free); another static host works if you move `sync.js`'s API target |
+| Usage reporting | the usage-flag rule (§18) | the platform's usage dashboard/API, or token counts |
+
+### 22.2 What to bring across when moving an existing setup
+- **Public (the repo):** the docs, `tools/`, the whole site (issues, archive pages).
+- **Private (the old machine):** `brief.md`, `sent-log.md`, `catchup-log.jsonl`, `preferences.md`, `archive/items.jsonl` (and any backups), `archive/shortlist.jsonl`, `runs/` (provenance history), the per-issue email files, the newest `content.py`, any style references, the saved routine prompts.
+- **From the platform's settings:** the live text of every routine prompt (often stored only there; copy it into `docs/` whenever you change it).
+- **Never bring:** tokens, passwords, caches, rejected test editions.
+
+### 22.3 Things that must stay true after a port
+- The schedule and window; publish before emailing.
+- The brief is the source of truth; every change gets a dated change-log line.
+- The section rules (fixed titles, Best reviews second-to-last, Catch-up last with its extras, "Why it matters for you" on every paper).
+- Verification and no fabrication; no repeats; never re-feature a not-interested item.
+- The agreed voice and design rules.
+- Git: `git pull --rebase` before committing, never force-push, never touch the sync branch.
+- Privacy: no secrets in the repo; nothing specific about the reader's unpublished work in public files.
+- Email only to approved addresses; usage mentioned only at ~2× baseline; the monthly gap check.
+
+## 23. Quick-start checklist
+
+For an agent with zero context that must produce next week's issue:
+
+1. [ ] Read this document once, top to bottom. Then fill in the brief (Appendix A) with the reader, or read the existing private brief.
+2. [ ] Set up the machine: Python 3.10+, `pip install requests cairosvg` (cairosvg only for favicons), git, headless Chrome. Create `<ROOT>` with the layout in §3 (safe folder names).
+3. [ ] Create or clone the site repo to `<ROOT>/site`; check you can push to `main` (`git push --dry-run origin main`). Don't touch the sync branch.
+4. [ ] Copy `tools/pipeline/*` → `<ROOT>/pipeline/`, `tools/archive/*` → `<ROOT>/archive-tools/`, `tools/issue-build/*` → `<ROOT>/issue-template/`. Replace the field-specific queries, section titles, tag map and design with your own. Set the contact email in an environment variable. Put real addresses only in private files.
+5. [ ] Create the logs (empty or restored) and run the archive build once; check `site/archive/items.json`.
+6. [ ] Run the pipeline on last week's window; `stats.json` `failures` must be `{}`.
+7. [ ] Render the template to `/tmp` and pass `check_issue.py`.
+8. [ ] Create the weekly routine (Appendix B) and the feedback routine (Appendix E). Save both prompts into `docs/`.
+9. [ ] Agree the email path with the reader (approval vs direct). Send a one-line test only if they agree.
+10. [ ] Run the first issue while watching (§19 step 11). After the send, mark the sent-log SENT and record the usage baseline.
+11. [ ] Put the recurring dates in the brief: the gap check (first issue of each month) and the themed Catch-up week (about monthly).
+
+## 24. Troubleshooting
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| `can't open file '<ROOT>/archive-tools/build_archive_site.py'` | machine refresh, or never copied | `mkdir -p <ROOT>/archive-tools && cp <ROOT>/site/tools/archive/* <ROOT>/archive-tools/` |
+| `FileNotFoundError … site/tools/archive/items.jsonl` (or similar) | archive build run in place from the repo | run the copy that sits one folder below `<ROOT>` (§12.2) |
+| `ModuleNotFoundError: No module named 'content'` | `render.py` not run from the issue's folder | `cd <ROOT>/issues-src/<nnn> && python3 render.py --full` |
+| Catch-up items lose their extra rows | an old renderer without `extra` support | use the `tools/issue-build/` copies |
+| A past issue's local HTML changed | a test wrote to real `OUT_*` paths | restore from the published `site/issues/<nnn>.html`; test to `/tmp` |
+| `check_issue.py`: compact too large | too much text in the compact build | shorten short items; keep detail on the web page |
+| `check_issue.py`: a required section missing | it had no items, so it was not rendered | add a one-line quiet item |
+| `check_issue.py`: Catch-up not last | wrong order in `SECTIONS` | move it to the end |
+| `stats.json` lists a failed source | API down, rate limit, network block | rerun with `--sources <name>`; the rest is valid; note any gap in the chat note |
+| Many off-field acronym hits | acronym collisions | discard when reading; extend `acronym_negations` |
+| `git push` rejected (non-fast-forward) | someone else pushed | `git pull --rebase && git push origin main`; never `--force` |
+| Rebase conflict in `archive/items.json` | concurrent rebuilds | finish the rebase, rerun the archive build, commit the regenerated file |
+| Pages 404 right after a push | still deploying | wait 1–2 min; check `.nojekyll` and that Pages serves `main` / root |
+| A section has no archive tab, or its issue links lack `#sNN` | the row's `section` is not an exact listed title | §12.3 |
+| Marks don't sync | token missing/expired in that browser, or the wrong repo in `sync.js` | reconnect with a new fine-grained token (Contents: Read and write, this repo only) |
+| Draft raised but nothing arrived | the reader hasn't pressed Send | the sent-log stays SEND PENDING; mention it in the next chat note |
+| Duplicate blocks in the sent-log or catch-up log | records script run twice | delete the duplicate block by hand; never rewrite archive rows |
+| A Catch-up pick is a repeat | the never-repeat check missed a log | replace it before publishing; check all three logs by DOI **and** title |
 
 ---
 
@@ -628,7 +756,7 @@ What you need: an agent with a persistent Linux machine (Python 3.10+, git, head
 ````text
 Write and send <READER_NAME>'s weekly research newsletter so it lands by <TIME> <TIMEZONE> on <DAY>. Use the most thorough approach: discovery uses BOTH methods (A: web search, B: database pipeline), merged into ONE issue.
 
-1. Read <ROOT>/brief.md (the source of truth for interests, priorities, sections incl. "Best reviews of the week" second-to-last and the FINAL "Catch-up" section, the "Why it matters for you" rule, tone, format, visual style, source-access notes, archive rules). It changes over time, so always follow the latest version. Also read <ROOT>/sent-log.md and <ROOT>/catchup-log.jsonl so nothing repeats. Copy the newest issue build folder as the template.
+1. Read <ROOT>/brief.md (the source of truth for interests, priorities, sections incl. "Best reviews of the week" second-to-last and the FINAL "Catch-up" section, the "Why it matters for you" rule, tone, format, visual style, source-access notes, archive rules). It changes over time, so always follow the latest version. Also read <ROOT>/preferences.md, <ROOT>/sent-log.md and <ROOT>/catchup-log.jsonl so nothing repeats. Copy the canonical scripts from <ROOT>/site/tools/ into <ROOT>/pipeline/, <ROOT>/archive-tools/ and <ROOT>/issues-src/<nnn>/ (they may have been wiped by a machine refresh); never start from an old issue's folder.
 
 2. DATABASE SWEEP (B): cd <ROOT>/pipeline && python3 fetch_candidates.py --start <WINDOW_START> --end <WINDOW_END>, then python3 chatter.py --date <WINDOW_END> --top 30. Read out/<WINDOW_END>/candidates.md and chatter.md (use in-window counts as the buzz signal). Shortlist relevant items; ignore obvious noise.
 
@@ -636,17 +764,17 @@ Write and send <READER_NAME>'s weekly research newsletter so it lands by <TIME> 
 
 3b. CATCH-UP: pick exactly 5 key papers from roughly the last 10 years per the brief (rotation or monthly theme; at most one foundational older paper); check catchup-log.jsonl, archive/items.jsonl and sent-log.md by DOI and title so nothing repeats; verify each; add Since then, reading level and code/data.
 
-4. MERGE into one issue: union, deduped by DOI else title, ranked by relevance and study quality (venue only a small tie-break). Verify every item against its real source; never invent anything. Write to the brief's format and voice, "Why it matters for you" on every paper, Best reviews second-to-last, Catch-up last. Build full HTML, a compact email HTML under 80 KB, and plain text. Don't label items by method.
+4. MERGE into one issue: union, deduped by DOI else title, ranked by relevance and study quality (venue only a small tie-break). Verify every item against its real source; never invent anything. Write to the brief's format and voice, "Why it matters for you" on every paper, Best reviews second-to-last, Catch-up last. Build full HTML, a compact email HTML under 80 KB, and plain text (run render.py from the issue folder, with OUT_* pointing at this issue). Run check_issue.py and fix every failure. Don't label items by method.
 
-5. PROVENANCE: save <ROOT>/runs/<date>/provenance.json with found_by "A", "B" or "AB" per weekly item, counts, and a note on notable single-method finds.
+5. PROVENANCE: save <ROOT>/runs/<date>/provenance.json in the canonical shape (issue, issue_date, coverage, counts {total_weekly, A_only, B_only, both, catchup}, note, items[{section, title, doi, url, found_by}]) with found_by "A", "B" or "AB" per weekly item. Steps 5, 6 and the sent-log block can be done by one records script (adapted from tools/issue-build/build_records_template.py): --dry-run first, then run it once.
 
 6. ARCHIVE: append one JSON object per item to <ROOT>/archive/items.jsonl (dedupe by DOI else title; append only) with the brief's fields and found_by (Catch-up rows: catchup true + extras). Append one line per Catch-up paper to <ROOT>/catchup-log.jsonl.
 
 7. PUBLISH before sending: in <ROOT>/site, git pull --rebase; add issues/<nnn>.html; update index.html; rerun the archive build; commit and push to main (pull --rebase and retry if rejected). Never force-push; never touch the sync branch. If publishing fails, still send without the link and say so.
 
-8. EMAIL: one email from <SENDER_INBOX> to <RECIPIENT_EMAIL>, subject "<NEWSLETTER_NAME> #<n>: <highlights>". If sending needs approval, prepare the draft (condensed plain-text body linking the web issue).
+8. EMAIL: one email from <SENDER_INBOX> to <RECIPIENT_EMAIL>, subject "<NEWSLETTER_NAME> #<n>: <highlights>". Write the condensed plain-text body (from tools/issue-build/email_body_template.txt) and the subject to <ROOT>/runs/<date>/email/. If this run cannot send or raise an approval card itself, hand off: report the recipient, subject, body file path, web link and chat note so the main agent can raise the draft for the reader to send.
 
-9. LOG: write the issue block to <ROOT>/sent-log.md; mark it SENT once actually sent.
+9. LOG: write the issue block to <ROOT>/sent-log.md with EMAIL STATUS: SEND PENDING; it is changed to SENT only once the email has actually gone out.
 
 Then post a short chat note: live/blocked, the link, a 2–3 line summary with per-method counts. Check usage and mention it only if this run used roughly double the baseline or more. On the first issue of the month, ask the reader for 2–3 essential papers for Catch-up. If the week is quiet, still send a shorter edition.
 ````
@@ -684,3 +812,21 @@ Then post a short chat note: live/blocked, the link, a 2–3 line summary with p
 - Never invent sources, numbers or links; verify everything.
 - Only send to addresses the reader has approved; respect the platform's approval flow.
 - A public GitHub Pages site is readable by anyone, even with `noindex`.
+
+## Appendix E: feedback routine prompt template
+
+Trigger: a new email in `<SENDER_INBOX>`. Results go to the agent's chat with the reader.
+
+````text
+A new email has arrived in <SENDER_INBOX>. Act only if it is from <RECIPIENT_EMAIL> (or <RECIPIENT_ALT_EMAIL>); otherwise do nothing. Read <ROOT>/brief.md first and follow it.
+
+- Reply to an issue (feedback on topics, sections, length, tone, Catch-up picks): write each requested change into brief.md with a dated change-log line "- <YYYY-MM-DD> (email): <change>". If the reader already knows a Catch-up paper, or names essential papers in answer to the monthly gap check, append them to catchup-log.jsonl with "known": true. Never put specifics of the reader's unpublished work in public files.
+- Subject "Digest preferences update": log every new or changed signal in preferences.md (append only, dated; starred / more like this / read = liked, not interested = disliked). Add a derived rule only after 2+ consistent signals, citing them.
+- Subject "Shortlist add request": verify the paper at a real source (publisher/DOI page, a literature database, the preprint server), write a 1–2 sentence summary and caveats, tag it with the archive vocabularies, append it to archive/shortlist.jsonl with added_date, seed, notes, status "shortlisted", verified true. Skip it and say so if it is already in items.jsonl or shortlist.jsonl.
+- Subject "Archive promote request": move the row from shortlist.jsonl to items.jsonl with source "<READER_SOURCE_TAG>", section "<READER_PICKS_SECTION>", issue "", issue_date = today, notes including the reader's reason. Match by DOI, else title.
+- Subject "Shortlist remove request": remove that row from shortlist.jsonl.
+- After any archive or shortlist change: copy <ROOT>/site/tools/archive/* to <ROOT>/archive-tools/ if missing, run python3 <ROOT>/archive-tools/build_archive_site.py, then in <ROOT>/site run git pull --rebase, commit and push main. Never force-push; never touch the sync branch.
+- Post a one- or two-line note in the chat saying what changed. Never invent paper details.
+````
+
+Note: in the original setup the live text of this routine existed only in the platform's settings, not in any file. Save yours into `docs/` when you create or change it.

@@ -1,4 +1,4 @@
-# Patrick's weekly science newsletter: brief (SANITISED PUBLIC COPY, updated 9 Nov 2026)
+# Patrick's weekly science newsletter: brief (SANITISED PUBLIC COPY, updated 29 Nov 2026)
 
 > This is a sanitised copy of the private working brief (`/workspace/newsletter/brief.md` on the agent box). Email addresses are placeholders and project-specific details of unpublished work were removed. The private file remains the source of truth.
 
@@ -57,10 +57,10 @@
 - Conferences on the horizon: relevant upcoming neuroscience, neuroimaging/EEG, psychedelic and addiction meetings (e.g. OHBM, SfN, FENS, ECNP, psychedelic science meetings), with dates, location and abstract/early-bird deadlines. Only include what's verified.
 - Funding radar: opportunities relevant to a UK-based (Imperial) 2nd-year PhD student with about 2 years left, so mainly things to plan for: travel and conference grants, small research/pilot grants and PhD awards now, plus postdoc and early-career fellowships to prepare for over the next 1-2 years (mainly UK and EU, but also notable US and Australian schemes, e.g. Wellcome, UKRI/MRC, Royal Society, Leverhulme, EMBO, Marie Sklodowska-Curie, psychedelic-research foundations). Give deadlines and eligibility as published, and say when something couldn't be verified.
 
-## Extra recurring sections (include when there's something worth saying)
+## Extra recurring sections (include when there's something worth saying; Datasets and tools is always included)
 - Summer schools and training: courses, workshops and schools relevant to EEG, neuroimaging, computational neuroscience, information theory and psychedelic science (e.g. Neuromatch, CAJAL, EEG/MEG methods courses), with verified dates and application deadlines. Pitched at a 2nd-year PhD.
 - Weekly explainer: one information theory or computational modelling concept per issue (e.g. Phi-ID, Lempel-Ziv complexity, dynamical systems/bifurcations, whole-brain models), explained clearly for someone learning it, ideally tied to a paper in that issue.
-- Datasets and tools: new open EEG/fMRI datasets (e.g. on OpenNeuro), especially psychedelic or drug datasets, plus new or updated analysis toolboxes and code releases.
+- Datasets and tools: new open EEG/fMRI datasets (e.g. on OpenNeuro), especially psychedelic or drug datasets, plus new or updated analysis toolboxes and code releases. ALWAYS INCLUDED (9 Nov 2026, chat): this section appears in every issue, even if only one line saying nothing new was verified this week. Tool, toolbox, code-release and dataset items go HERE as their home section (not in Complexity and methods, EEG etc.); at most a one-line cross-reference elsewhere. Catch-up papers that are tools stay in Catch-up.
 - Your own corner: new outputs from Imperial's Centre for Psychedelic Research, Pedro Mediano's group and close collaborators, so nothing from home is missed.
 - Critiques and nulls: failed replications, methods critiques, reanalyses and honest null results that keep the hype in check.
 - Not wanted: postdoc job listings.

@@ -18,9 +18,10 @@ TOPRIGHT = "ISSUE 003"
 STAMP = "No.<br>003"
 SPECLINE = "SPEC REV. 003 \u00b7 COVERAGE 2\u20138 NOV 2026"
 PREHEADER = "One-sentence inbox preview of the week's highlights."
-OUT_COMPACT = "/workspace/newsletter/issue-003/issue-003-compact.html"   # inline-email version (<80 KB)
-OUT_FULL = "/workspace/newsletter/issue-003/issue-003-full.html"         # web version -> site/issues/003.html
-OUT_TXT = "/workspace/newsletter/issue-003/issue-003.txt"                # plain-text fallback
+OUT_COMPACT = "/tmp/ndd-template-test/issue-NNN-compact.html"   # inline-email version (<80 KB). Real issue: /workspace/newsletter/issue-<nnn>/issue-<nnn>-compact.html
+OUT_FULL = "/tmp/ndd-template-test/issue-NNN-full.html"         # web version -> site/issues/<nnn>.html. Real issue: /workspace/newsletter/issue-<nnn>/issue-<nnn>-full.html
+OUT_TXT = "/tmp/ndd-template-test/issue-NNN.txt"                # plain-text fallback. Real issue: /workspace/newsletter/issue-<nnn>/issue-<nnn>.txt
+# Test paths on purpose: render.py writes to these absolute paths, so a template test can never overwrite a real issue.
 
 INTRO = [
  "Hi Patrick, this covers <dates>. <One short themed paragraph tying the week's picks together.>",
@@ -63,13 +64,13 @@ SECTIONS = [
  dict(title="Preclinical", sub="", items=[]),
  dict(title="Critiques and nulls", sub="", items=[]),
  dict(title="Wildcards", sub="incl. bioRxiv most-read pick", items=[]),
- dict(title="Datasets and tools", sub="", items=[]),
+ dict(title="Datasets and tools", sub="", items=[QUIET]),   # ALWAYS included (9 Nov 2026): one "nothing new" line on quiet weeks; tools/datasets live here
  dict(title="Policy pulse", sub="", items=[]),
  dict(title="Conferences on the horizon", sub="dates as published", items=[]),
  dict(title="Summer schools and training", sub="", items=[QUIET]),
  dict(title="Funding radar", sub="", items=[QUIET]),
  dict(title="Buzz this week", sub="what got shared", items=[]),
- dict(title="Best reviews of the week", sub="syntheses worth your time", items=[]),
+ dict(title="Best reviews of the week", sub="syntheses worth your time", items=[QUIET]),   # second-to-last; one line if none
  dict(title="Catch-up", sub="five must-reads from the last decade", items=[EXAMPLE_CATCHUP]),
 ]
 SECTIONS = [s for s in SECTIONS if s["items"]]

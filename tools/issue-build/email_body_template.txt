@@ -1,0 +1,32 @@
+Neurodynamics Digest #<nnn>. <Sun D Mon YYYY>, covering <D> to <D> <Mon>. Full issue with caveats and why-it-matters notes: https://pattricksk.github.io/neurodynamics-digest/issues/<nnn>.html
+
+Hi Patrick, this covers Monday <D> to Sunday <D> <Month YYYY>. <One or two sentences on the week.> Everything below was checked against its source.
+The theme is <theme>: <the rest of the INTRO paragraph from content.py, HTML stripped>.
+
+01 THE HEADLINE ACT
+- <Headline> (<First author, ... Last author> · <Venue> · <posted/published D Mon YYYY>) <https://doi.org/...>
+
+02 EEG
+- <Main item headline> (<authors> · <venue> · <date>) <https://doi.org/...>
+- <Short item headline> (<Venue>, <D Mon>). <https://doi.org/...>
+
+06 WEEKLY EXPLAINER
+- <Explainer title> (full text in the web issue).
+
+12 DATASETS AND TOOLS
+- <Tool or dataset: what it is> (<Venue>, <D Mon>). <https://...>
+  (or, on a quiet week: - Quiet week. Nothing new verified this week.)
+
+18 BEST REVIEWS OF THE WEEK
+- <Review title> (<Venue>, <D Mon>). <https://doi.org/...>
+
+19 CATCH-UP
+- <Mixed week / Themed week: "<theme>">. <One line on the areas covered.>
+- <Paper title> (<First author> … <Last author> · <Venue> · <YYYY>) <https://doi.org/...>
+  (5 papers)
+
+Thanks for reading. Reply if you'd like more or less of something, a deeper dive, or a different mix. Replies from <RECIPIENT_EMAIL> or <RECIPIENT_ALT_EMAIL>, and Grok Bot chat messages, update your brief.
+The next issue arrives Sunday at 19:00 (UK time).
+— Mochi
+
+Summaries draw on abstracts and, where available, full text or publisher pages (accessed <D Mon YYYY>). Preprints aren't peer reviewed. Check sources before citing.
