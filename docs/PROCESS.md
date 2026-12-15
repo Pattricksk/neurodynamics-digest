@@ -701,7 +701,7 @@ No bro voice, no internal method labels inside the issue itself (the counts belo
   # 2. index.html: add one <li> directly under the marker line
   #    <li><a href="issues/006.html">Issue 006</a><div class="m">29 Nov 2026</div></li>
   # 3. archive rebuild (after the archive rows were appended, §11)
-  python3 /workspace/newsletter/build/build_archive_site.py     # copy from site/tools/archive/ first if build/ was wiped (§21.1)
+  python3 /workspace/newsletter/site/tools/archive/build_archive_site.py     # runs straight from the repo (since 15 Dec 2026)
   # 4. commit and push main only
   git add issues/006.html index.html archive/
   git commit -m "Issue 006 (29 Nov 2026): publish issue, update index, rebuild archive"
@@ -762,10 +762,10 @@ Correction (3 Nov 2026): the Issue 002 rows first had publication status stored 
 **Where it lives and how to run it.** Canonical copy: `site/tools/archive/build_archive_site.py` (with `tag_map.json` and `favicon.py`). Working copy: `/workspace/newsletter/build/`. The script derives its root as `ROOT = Path(__file__).resolve().parent.parent` and reads `ROOT/archive/items.jsonl`, `ROOT/archive/shortlist.jsonl` and `ROOT/site/issues/`, writing `ROOT/site/archive/…`. So it **must sit exactly one folder below `/workspace/newsletter`**. Running it in place from `site/tools/archive/` would look for `site/tools/archive/items.jsonl` and fail. Correct ways to run it:
 ```bash
 # usual
-python3 /workspace/newsletter/build/build_archive_site.py
+python3 /workspace/newsletter/site/tools/archive/build_archive_site.py
 # if build/ was wiped by a box refresh (it was, on 29 Nov 2026):
 mkdir -p /workspace/newsletter/build && cp /workspace/newsletter/site/tools/archive/* /workspace/newsletter/build/ \
-  && python3 /workspace/newsletter/build/build_archive_site.py
+  && python3 /workspace/newsletter/site/tools/archive/build_archive_site.py
 # safer long-term (a folder name that refreshes never wipe):
 mkdir -p /workspace/newsletter/archive-tools && cp /workspace/newsletter/site/tools/archive/* /workspace/newsletter/archive-tools/ \
   && python3 /workspace/newsletter/archive-tools/build_archive_site.py
@@ -779,7 +779,7 @@ It is safe to rerun (outputs are fully regenerated). It:
 - adds `relevance` (PhD relevance 3/2/1 from section priority, +1 for EEG/complexity or psychedelic content; a stored value wins)
 - adds `id`
 - adds `similar` (top 6 by plain-Python TF-IDF cosine over title, summary, notes and up-weighted tags) and `similar_w` (the cosine scores)
-- adds normalised chip fields from `build/tag_map.json`:
+- adds normalised chip fields from `site/tools/archive/tag_map.json` (next to the script):
   - `drug_groups` / `drug_labels` / `drug_display`
   - `modality_groups` (exactly EEG, MEG (+ OPM), fMRI, DTI, PET)
   - `disorders`
@@ -1007,7 +1007,7 @@ Steps (each has been done on the original box; commands assume `/workspace/newsl
 Window: Monday `<M>` to Sunday `<S>` (the Sunday of the run). Issue number `<nnn>` = last issue + 1 (Issue 007 is due Sun 6 Dec 2026).
 
 - [ ] Read `brief.md` (latest, including the change log), `preferences.md`, `sent-log.md`, `catchup-log.jsonl`. Note whether this is the **first Sunday of the month** (gap check) and when the last **themed** Catch-up week was (~monthly).
-- [ ] Check the working copies exist (a refresh may have wiped them): `ls /workspace/newsletter/build/build_archive_site.py` (else copy from `site/tools/archive/`); `pipeline/out/` may be empty, which is fine.
+- [ ] Check the working copies exist (a refresh may have wiped them): `pipeline/out/` may be empty, which is fine. The archive script runs from the repo, so `build/` is no longer needed.
 - [ ] **B:** `cd /workspace/newsletter/pipeline && python3 fetch_candidates.py --start <M> --end <S> && python3 chatter.py --date <S> --top 30`; check `stats.json` `failures` is `{}`; read `candidates.md` (papers, reviews, trials, biorxiv-top) and `chatter.md`.
 - [ ] **A:** web pass over the same window (journals, preprints, named researchers incl. Bluesky feeds, policy/trials, ClinicalTrials.gov, conferences, funding, summer schools, ICYMI), including the **mandatory biorxiv-top** check (use the pipeline's ranking or the fallback chain).
 - [ ] **Catch-up:** 5 papers; rotation or themed week; ≤1 pre-2016; never-repeat check by DOI and title against `catchup-log.jsonl` + `archive/items.jsonl` + `sent-log.md`; verify each; SINCE THEN line with DOI; READING LEVEL; CODE/DATA if any.
@@ -1024,7 +1024,7 @@ Window: Monday `<M>` to Sunday `<S>` (the Sunday of the run). Issue number `<nnn
 
 ## 20. Known gaps and unknowns
 
-- **Routine prompt texts:** the live text of both routines can only be read inside Grok Bot's routine settings. Appendix A.1 and A.2 hold both prompts verbatim as of 29 Nov 2026 (addresses replaced by placeholders). Note: both still name `/workspace/newsletter/build/build_archive_site.py`, a path a box refresh can wipe (§21); the canonical copy is `site/tools/archive/build_archive_site.py`.
+- **Routine prompt texts:** the live text of both routines can only be read inside Grok Bot's routine settings. Appendix A.1 and A.2 hold both prompts verbatim as of 29 Nov 2026 (addresses replaced by placeholders). Since 15 Dec 2026 both run the archive script from the repo (`site/tools/archive/build_archive_site.py`), which works out the newsletter root itself (override with `NEWSLETTER_ROOT`).
 - `provenance.json` has no formal schema and drifted (§5.4); the canonical shape is now fixed in the template.
 - Catch-up archive fields are inconsistent across 003–006 (§11.1); archive tab names lag behind section titles (§11.3).
 - The usage-flag rule lives in the brief, not the routine prompt text (the routine reads the brief). Usage was recorded for the A/B run (~4%) and Issue 005 (~2%); other weeks were not recorded in files.
@@ -1133,7 +1133,7 @@ For an agent with zero context that has to produce next Sunday's issue on a new 
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| `python3: can't open file '/workspace/newsletter/build/build_archive_site.py'` | box refresh wiped `build/` | `mkdir -p build && cp site/tools/archive/* build/` then rerun (§11.2) |
+| `python3: can't open file '/workspace/newsletter/build/build_archive_site.py'` | an old prompt still names the wiped `build/` path | run `python3 site/tools/archive/build_archive_site.py` instead and update the prompt (§11.2) |
 | `FileNotFoundError … site/tools/archive/items.jsonl` (or similar) | archive script run from `site/tools/archive/` | it derives ROOT from its location; run a copy that sits one folder below `/workspace/newsletter` |
 | `ModuleNotFoundError: No module named 'content'` | `render.py` not run from the build folder | `cd issue-<nnn>/build && python3 render.py --full` |
 | Catch-up items render without SINCE THEN / READING LEVEL rows | old `render.py`/`compact.py` without `extra` support | use `site/tools/issue-build/` copies |
@@ -1187,7 +1187,7 @@ Write and send Patrick's weekly science newsletter, so it lands in his inbox by 
 
 6. Archive: append one JSON object per item (including Catch-up items) to /workspace/newsletter/archive/items.jsonl (dedupe against existing by DOI, else title; append only), using the brief's fields, with found_by: "A", "B" or "AB" for weekly items.
 
-7. Publish before sending: in /workspace/newsletter/site, run `git pull --rebase` first (Patrick's synced marks live on the separate user-state branch, which builds and automation must never touch; never force-push), add issues/<nnn>.html, update index.html, rerun /workspace/newsletter/build/build_archive_site.py, commit and push to main (pull --rebase again and retry if rejected). View-in-browser link is https://pattricksk.github.io/neurodynamics-digest/issues/<nnn>.html. If publishing fails, still send and drop the link, and say so in the chat note.
+7. Publish before sending: in /workspace/newsletter/site, run `git pull --rebase` first (Patrick's synced marks live on the separate user-state branch, which builds and automation must never touch; never force-push), add issues/<nnn>.html, update index.html, rerun /workspace/newsletter/site/tools/archive/build_archive_site.py, commit and push to main (pull --rebase again and retry if rejected). View-in-browser link is https://pattricksk.github.io/neurodynamics-digest/issues/<nnn>.html. If publishing fails, still send and drop the link, and say so in the chat note.
 
 8. Send one email from <SENDER_INBOX> to <RECIPIENT_EMAIL> with a subject like "Neurodynamics Digest #<n>: <highlights>". If sending needs his approval on a draft card, prepare the card so he can send it (cards accept only basic HTML, so use a condensed body linking the full web issue).
 
@@ -1202,7 +1202,7 @@ Result goes to Patrick by email at <RECIPIENT_EMAIL>; also post a short note in 
 ````text
 Write Patrick's weekly science newsletter (Neurodynamics Digest), so it is published and ready to send by 19:00 UK time on Sunday. Discovery uses BOTH methods (A: web search, B: database pipeline), merged into ONE combined issue. Follow /workspace/newsletter/site/docs/PROCESS.md §19 step by step.
 
-1. Read /workspace/newsletter/brief.md (source of truth; always the latest version, including its change log), preferences.md, sent-log.md and catchup-log.jsonl. Note whether today is the first Sunday of the month and when the last themed Catch-up week was. Copy /workspace/newsletter/site/tools/issue-build/*.py into /workspace/newsletter/issue-<nnn>/build/ (put the real feedback addresses into that copy of house_style.py; never commit it) and start content.py from the previous issue's content.py if it exists, else content_template.py. If /workspace/newsletter/build/build_archive_site.py is missing, copy site/tools/archive/* into /workspace/newsletter/build/.
+1. Read /workspace/newsletter/brief.md (source of truth; always the latest version, including its change log), preferences.md, sent-log.md and catchup-log.jsonl. Note whether today is the first Sunday of the month and when the last themed Catch-up week was. Copy /workspace/newsletter/site/tools/issue-build/*.py into /workspace/newsletter/issue-<nnn>/build/ (put the real feedback addresses into that copy of house_style.py; never commit it) and start content.py from the previous issue's content.py if it exists, else content_template.py.
 
 2. DATABASE SWEEP (B): cd /workspace/newsletter/pipeline && python3 fetch_candidates.py --start <Monday> --end <Sunday> && python3 chatter.py --date <Sunday> --top 30. Check stats.json failures. Read out/<Sunday>/candidates.md and chatter.md (in-window counts = buzz signal). Ignore obvious noise.
 
@@ -1216,7 +1216,7 @@ Write Patrick's weekly science newsletter (Neurodynamics Digest), so it is publi
 
 6. RECORDS: copy site/tools/issue-build/build_records_template.py to /workspace/newsletter/ab/<Sunday>/build_records.py, fill in the rows (section titles exactly as in content.py; found_by A/B/AB on weekly items; catchup, interest_area, since_then, reading_level, code_data on Catch-up rows; stage and pub_status separate), run with --dry-run, then run once. This appends archive/items.jsonl (deduped, append only), writes provenance.json, appends catchup-log.jsonl and the sent-log block (EMAIL STATUS: SEND PENDING).
 
-7. PUBLISH before sending: in /workspace/newsletter/site, git pull --rebase; add issues/<nnn>.html (full HTML with the favicon links before </head>); add the <li> to index.html under the marker; run python3 /workspace/newsletter/build/build_archive_site.py; commit "Issue <nnn> (<D Mon YYYY>): publish issue, update index, rebuild archive" and push main (pull --rebase and retry if rejected). Never force-push; never read, write or touch the user-state branch. If publishing fails, still prepare the email without the link and say so.
+7. PUBLISH before sending: in /workspace/newsletter/site, git pull --rebase; add issues/<nnn>.html (full HTML with the favicon links before </head>); add the <li> to index.html under the marker; run python3 /workspace/newsletter/site/tools/archive/build_archive_site.py; commit "Issue <nnn> (<D Mon YYYY>): publish issue, update index, rebuild archive" and push main (pull --rebase and retry if rejected). Never force-push; never read, write or touch the user-state branch. If publishing fails, still prepare the email without the link and say so.
 
 8. USAGE: check usage; mention it only if this run used roughly double the baseline in the brief or more.
 
@@ -1237,7 +1237,7 @@ Patrick replied from one of his own addresses (<RECIPIENT_EMAIL> or <RECIPIENT_A
 
 Read the email with ReadEmailThread, then handle it by subject, following brief.md's Archive website rules:
 
-- "Shortlist add request" (from the archive's similar-paper search page): verify the paper against its real source (never invent details), write a newsletter-style summary and caveats, tag it (tag_map normalisation, stage, relevance), and append it to /workspace/newsletter/archive/shortlist.jsonl with his notes. The shortlist is separate and must never go into items.jsonl or the main archive. Then rerun /workspace/newsletter/build/build_archive_site.py and commit and push /workspace/newsletter/site. Tell him in chat in one line that it's on his shortlist.
+- "Shortlist add request" (from the archive's similar-paper search page): verify the paper against its real source (never invent details), write a newsletter-style summary and caveats, tag it (tag_map normalisation, stage, relevance), and append it to /workspace/newsletter/archive/shortlist.jsonl with his notes. The shortlist is separate and must never go into items.jsonl or the main archive. Then rerun /workspace/newsletter/site/tools/archive/build_archive_site.py and commit and push /workspace/newsletter/site. Tell him in chat in one line that it's on his shortlist.
 - "Archive promote request": he has vetted a shortlist paper. Move it from shortlist.jsonl into /workspace/newsletter/archive/items.jsonl with source "sent-by-patrick", section "Patrick's picks", keeping his notes and his reason, then rebuild, commit and push. Tell him in chat in one line that it's in the archive.
 - "Shortlist remove request": drop that paper from shortlist.jsonl, rebuild, commit and push, and confirm in one line.
 - "Digest preferences update" (from the archive's "Send my preferences" button): it lists items he starred, clicked "More like this" on, marked Not interested, or read. Log these signals with the date in /workspace/newsletter/preferences.md, following the rules written there and in brief.md: add or update a derived rule (more X, less Y) only once a pattern repeats across 2 or more signals, and don't over-narrow. Tell him in chat in one or two lines what you learned.

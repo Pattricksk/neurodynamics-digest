@@ -5,8 +5,10 @@ shortlist items never enter items.json, tabs, filters, More-like-this or search 
 Safe to rerun: outputs are fully regenerated each time. TEST-000 rows are excluded.
 Optional fields: source ('newsletter' | 'sent-by-patrick'), notes (str); shortlist rows add
 added_date, seed, notes, status. sent-by-patrick rows go under section "Patrick's picks"."""
-import json, re, pathlib
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+import json, os, re, pathlib
+HERE = pathlib.Path(__file__).resolve().parent
+# Newsletter root (holds archive/ and site/). Works from site/tools/archive/ or a legacy build/ copy.
+ROOT = pathlib.Path(os.environ.get("NEWSLETTER_ROOT") or (HERE.parents[2] if HERE.parent.name == "tools" else HERE.parent))
 SRC = ROOT / "archive/items.jsonl"
 SL_SRC = ROOT / "archive/shortlist.jsonl"
 SL_OUT = ROOT / "site/archive/shortlist.json"
@@ -68,8 +70,8 @@ for r in load(SL_SRC):
     r["relevance"] = r.get("relevance") if r.get("relevance") in (1, 2, 3) else relevance(r)
     r["id"] = f"sl-{len(sl_rows):04d}"
     sl_rows.append(r)
-# ---- Normalised chip fields (rules in build/tag_map.json) ----
-TM = json.loads((ROOT / "build/tag_map.json").read_text(encoding="utf-8"))
+# ---- Normalised chip fields (rules in tag_map.json next to this script) ----
+TM = json.loads((HERE / "tag_map.json").read_text(encoding="utf-8"))
 DRUG = {n.lower(): lab for lab, names in TM["drug_groups"].items() for n in names}
 NONHAL = {n.lower() for n in TM["non_hal"]}
 def rx(lst): return [re.compile(x) for x in lst]
