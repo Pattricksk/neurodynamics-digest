@@ -30,15 +30,16 @@ details{margin-top:6px}summary{cursor:pointer;font-family:var(--mono);font-size:
 .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:center}
 .acts a,.acts button{cursor:pointer;background:var(--panel2);border:1px solid var(--line);color:var(--mut);font-size:12px;padding:4px 8px;font-family:inherit}
 .acts a:hover,.acts button:hover{color:var(--tx);text-decoration:none}.acts .mochi{border-color:var(--red);color:var(--tx)}.acts .sent{border-color:var(--grn);color:var(--grn)}
+.why{font-family:var(--mono);font-size:11px;color:var(--dim);margin-top:6px}
 .empty{color:var(--mut);padding:30px;text-align:center;border:1px dashed var(--line)}
 </style><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="../favicon-16.png" sizes="16x16" type="image/png"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><script src="sync.js"></script></head><body><main>
 <header id="hdr"><div><svg width="260" height="20" viewBox="0 0 260 20" aria-hidden="true"><polyline fill="none" stroke="#5f7180" stroke-width="1.2" points="0,10 20,9 30,12 45,8 60,11 75,10 90,9"/><polyline fill="none" stroke="#e0453b" stroke-width="1.5" points="90,9 95,3 100,17 105,2 110,18 115,3 120,17 125,4 130,15 135,8"/><polyline fill="none" stroke="#5f7180" stroke-width="1.2" points="135,8 150,11 165,9 180,12 200,8 220,11 240,9 260,10"/></svg>
-<h1>Literature search</h1><p class="m" style="margin:2px 0 0">Free: runs in your browser against Semantic Scholar, OpenAlex and Europe PMC. No Mochi credit used.</p></div>
+<h1>Literature search</h1><p class="m" style="margin:2px 0 0">Free: runs in your browser against OpenAlex, Semantic Scholar and Europe PMC.</p></div>
 <p class="m" style="margin:0"><a href="./">← Archive</a> · <a href="shortlist.html" id="sllink">Shortlist</a> · <a href="graph.html">◌ Graph view</a> · <a href="../">Digest home</a></p></header>
 <div id="seedbox"></div>
 <div class="box">
 <div class="modes"><button data-mode="similar" id="msim">Similar to this paper</button><button data-mode="keyword" id="mkey">Keyword search</button></div>
-<label class="lab" for="q">Query (keyword mode; also used if the "similar" service is busy)</label>
+<label class="lab" for="q">Query (keyword mode; "Similar" mode uses the seed paper's full title and abstract instead)</label>
 <input id="q" type="search" placeholder="e.g. psilocybin EEG Lempel-Ziv complexity" autocomplete="off">
 <div class="grid">
 <label>Year range<div class="yr"><input id="y1" type="number" placeholder="from" min="1900" max="2100"><input id="y2" type="number" placeholder="to" min="1900" max="2100"></div></label>
@@ -52,12 +53,13 @@ details{margin-top:6px}summary{cursor:pointer;font-family:var(--mono);font-size:
 <label><br><input id="oa" type="checkbox"> Open access only</label>
 </div>
 <button id="go">Search</button><button id="reset">Reset filters</button>
+<details class="m" style="margin-top:10px"><summary>OpenAlex API key (optional)</summary><p class="m">Without a key OpenAlex allows about 30 "Similar" searches a day from your connection. A free key from openalex.org raises that about tenfold. It is stored only in this browser.</p><input id="oakey" type="password" autocomplete="off" style="background:var(--panel2);color:var(--tx);border:1px solid var(--line);padding:5px;width:320px"> <button id="oakeysave" style="cursor:pointer;background:var(--panel2);border:1px solid var(--line);color:var(--mut);padding:4px 8px">Save</button></details>
 </div>
 <div id="status"></div><div id="list"></div>
 <p class="m">"Send to Mochi" opens an email request. Mochi checks the paper, writes it up and puts it on your <a href="shortlist.html">Shortlist</a>, not the archive. Only papers you promote from the Shortlist enter the archive.</p>
 </main>
 <script>
-const MAIL="pk-neuro-digest@mail.grokbot.com",OAM="mailto="+encodeURIComponent(MAIL);
+const MAIL="pk-neuro-digest@mail.grokbot.com";
 const S2F="title,authors,year,venue,abstract,tldr,externalIds,url,openAccessPdf,citationCount,publicationTypes,publicationDate";
 const $=id=>document.getElementById(id),esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const nt=t=>String(t||"").toLowerCase().replace(/<[^>]+>/g,"").replace(/[^a-z0-9]/g,"").slice(0,80);
@@ -87,20 +89,17 @@ function fromEP(r){const pts=((r.pubTypeList||{}).pubType||[]).join(" ").toLower
  abstract:String(r.abstractText||"").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim(),tldr:"",cites:r.citedByCount??null,oa:r.isOpenAccess==="Y",pdf,
  type:r.source==="PPR"||pts.includes("preprint")?"preprint":pts.includes("review")?"review":"article",src:"Europe PMC"}}
 // ---------- providers
-async function J(u){const r=await fetch(u);if(!r.ok)throw new Error(`HTTP ${r.status}`);return r.json()}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function J(u,tries=3){for(let i=0;;i++){const r=await fetch(u);if(r.ok)return r.json();if((r.status===429||r.status===503)&&i<tries-1){await sleep((r.status===503?2500:1200)*(i+1));continue}throw new Error(`HTTP ${r.status}`)}}
 const F=()=>({q:$("q").value.trim(),y1:+$("y1").value||0,y2:+$("y2").value||0,type:$("type").value,venue:$("venue").value.trim().toLowerCase(),minc:+$("minc").value||0,
  inc:$("inc").value.toLowerCase().split(/\s+/).filter(Boolean),exc:$("exc").value.toLowerCase().split(/\s+/).filter(Boolean),sort:$("sort").value,n:+$("n").value||20,oa:$("oa").checked});
 const OASEL="id,doi,display_name,authorships,publication_year,publication_date,primary_location,open_access,best_oa_location,cited_by_count,type,abstract_inverted_index";
 function oaFilter(f){const a=[];if(f.y1&&f.y2)a.push(`publication_year:${f.y1}-${f.y2}`);else if(f.y1)a.push(`publication_year:>${f.y1-1}`);else if(f.y2)a.push(`publication_year:<${f.y2+1}`);
  if(f.type)a.push("type:"+f.type);if(f.oa)a.push("open_access.is_oa:true");if(f.minc)a.push(`cited_by_count:>${f.minc-1}`);return a.join(",")}
-async function s2Recs(doi,f){const d=await J(`https://api.semanticscholar.org/recommendations/v1/papers/forpaper/DOI:${encodeURIComponent(doi)}?fields=${S2F}&limit=100`);return(d.recommendedPapers||[]).map(fromS2)}
 async function s2Search(f){const p=new URLSearchParams({query:f.q,fields:S2F,limit:"100"});if(f.y1||f.y2)p.set("year",`${f.y1||""}-${f.y2||""}`);if(f.minc)p.set("minCitationCount",f.minc);if(f.oa)p.set("openAccessPdf","");
  const d=await J("https://api.semanticscholar.org/graph/v1/paper/search?"+p);return(d.data||[]).map(fromS2)}
-async function oaRelated(doi,f){const w=await J(`https://api.openalex.org/works/doi:${encodeURIComponent(doi)}?select=id,related_works&${OAM}`);
- const ids=(w.related_works||[]).map(x=>x.split("/").pop()).slice(0,50);if(!ids.length)throw new Error("no related works listed yet");
- const fl=["openalex:"+ids.join("|"),oaFilter(f)].filter(Boolean).join(",");const d=await J(`https://api.openalex.org/works?filter=${fl}&per-page=50&select=${OASEL}&${OAM}`);return d.results.map(fromOA)}
 async function oaSearch(f){const sort={relevance:"relevance_score:desc",newest:"publication_date:desc",cited:"cited_by_count:desc"}[f.sort];const fl=oaFilter(f);
- const d=await J(`https://api.openalex.org/works?search=${encodeURIComponent(f.q)}${fl?"&filter="+fl:""}&sort=${sort}&per-page=100&select=${OASEL}&${OAM}`);return d.results.map(fromOA)}
+ const d=await J(oaU(`?search=${encodeURIComponent(f.q)}${fl?"&filter="+fl:""}&sort=${sort}&per-page=100&select=${OASEL}`));return d.results.map(fromOA)}
 async function epSearch(f){let q=f.q.replace(/["()]/g," ").trim();if(f.y1||f.y2)q+=` AND PUB_YEAR:[${f.y1||1900} TO ${f.y2||2100}]`;if(f.oa)q+=" AND OPEN_ACCESS:y";
  if(f.type==="preprint")q+=" AND SRC:PPR";else if(f.type==="review")q+=' AND PUB_TYPE:"review"';else if(f.type==="article")q+=" NOT SRC:PPR";
  const p=new URLSearchParams({query:q,format:"json",resultType:"core",pageSize:"100"});if(f.sort==="newest")p.set("sort","P_PDATE_D desc");if(f.sort==="cited")p.set("sort","CITED desc");
@@ -112,13 +111,102 @@ function keep(p,f){if(!p.title)return false;const y=+p.year||0;if(f.y1&&y&&y<f.y
  if(!f.inc.every(w=>t.includes(w)))return false;if(f.exc.some(w=>t.includes(w)))return false;
  if(SEED&&(keyOf(p)===keyOf(SEED)||nt(p.title)===nt(SEED.title)))return false;return true}
 function order(r,f){if(f.sort==="newest")return r.sort((a,b)=>String(b.date||b.year||"").localeCompare(String(a.date||a.year||"")));if(f.sort==="cited")return r.sort((a,b)=>(b.cites||0)-(a.cites||0));return r}
+// ---------- "Similar to this paper" engine (Dec 2026 rebuild)
+// Candidates come from several routes at once (OpenAlex semantic search on the seed's real title+abstract,
+// recent-only semantic search, papers citing the seed, the seed's references, papers citing the seed's
+// specific references, OpenAlex related works, Semantic Scholar recommendations), then every candidate is
+// re-scored in the browser: semantic rank + text overlap with the seed + shared references (bibliographic
+// coupling) + direct citation link + agreement between routes, minus similarity to papers marked
+// "not interested" in the archive. Nothing is sent anywhere except the paper APIs.
+const OAKEY=()=>{try{return localStorage.getItem("ndd-openalex-key")||""}catch(e){return""}};
+function oaU(params){const k=OAKEY();return"https://api.openalex.org/works"+params+(k?(params.includes("?")?"&":"?")+"api_key="+encodeURIComponent(k):"")}
+const OASIM=OASEL+",referenced_works,keywords";
+const OKTYPES=new Set(["article","preprint","review","book-chapter","letter"]);
+const oaid=x=>String(x||"").split("/").pop();
+const SW=new Set(("a an the and or of in on for to with by from at as is are was were be been this that these those its it into vs via than not no after during using under among between we our here also which while both can may whether how what across based within over more less such their they has have had all one two three four five first second however there thus show shows shown found results result data study studies findings suggest suggests evidence used use novel new approach analysis analyses method methods paper present provide associated association compared observed reveal reveals revealed significant significantly higher lower increased decreased related effect effects role level levels participants patients group groups including well further potential important").split(" "));
+function toks(t){const w=String(t||"").toLowerCase().replace(/<[^>]+>/g," ").replace(/[-‐‑]/g," ").match(/[a-z][a-z0-9]+/g)||[],o=[];
+ for(let x of w){if(x.length<3||SW.has(x))continue;if(x.length>4&&x.endsWith("ies"))x=x.slice(0,-3)+"y";else if(x.length>4&&x.endsWith("s")&&!x.endsWith("ss"))x=x.slice(0,-1);o.push(x)}
+ const n=o.length;for(let i=0;i<n-1;i++)o.push(o[i]+"_"+o[i+1]);return o}
+function tfidf(docs){const df=new Map(),N=docs.length+1;docs.forEach(d=>new Set(d).forEach(t=>df.set(t,(df.get(t)||0)+1)));
+ return docs.map(d=>{const tf=new Map();d.forEach(t=>tf.set(t,(tf.get(t)||0)+1));const v=new Map();let s=0;
+  tf.forEach((n,t)=>{const x=(1+Math.log(n))*Math.log((N+1)/((df.get(t)||0)+.5));v.set(t,x);s+=x*x});s=Math.sqrt(s)||1;v.forEach((x,t)=>v.set(t,x/s));return v})}
+const dot=(a,b)=>{let s=0;if(a.size>b.size)[a,b]=[b,a];a.forEach((x,t)=>{const y=b.get(t);if(y)s+=x*y});return s};
+function marks(){try{return JSON.parse(localStorage.getItem("ndd-archive")||"{}")}catch(e){return{}}}
+function semFilter(f,recent){const a=[],yr=new Date().getFullYear();let y1=f.y1,y2=f.y2;if(recent)y1=Math.max(y1||0,yr-3);
+ if(y1&&y2)a.push(`publication_year:${y1}-${y2}`);else if(y1)a.push(`publication_year:>${y1-1}`);else if(y2)a.push(`publication_year:<${y2+1}`);
+ if(f.type)a.push("type:"+f.type);if(f.oa)a.push("open_access.is_oa:true");return a.join(",")}
+async function seedOA(){if(SEED._oa!==undefined)return SEED._oa;SEED._oa=null;
+ if(SEED.doi)try{SEED._oa=await J(oaU(`/doi:${encodeURIComponent(ndoi(SEED.doi))}?select=${OASIM},related_works`))}catch(e){}
+ return SEED._oa}
+function seedText(S){const t=S?S.display_name:SEED.title,ab=S?deinv(S.abstract_inverted_index):"";
+ return(t+". "+(ab||SEED.summary||"")).replace(/\s+/g," ").trim().slice(0,1450)}
+async function similar(f,say){const S=await seedOA(),yr=new Date().getFullYear(),txt=seedText(S),R=x=>x.results||[];
+ const jobs={},sf=semFilter(f,false);
+ jobs.sem=()=>J(oaU(`?search.semantic=${encodeURIComponent(txt)}${sf?"&filter="+sf:""}&per-page=50&select=${OASIM}`)).then(R);
+ if(!(f.y2&&f.y2<yr-3)&&!(f.y1&&f.y1>=yr-3))jobs.recent=()=>sleep(1100).then(()=>J(oaU(`?search.semantic=${encodeURIComponent(txt)}&filter=${semFilter(f,true)}&per-page=50&select=${OASIM}`))).then(R);
+ let refs=[];
+ if(S){const id=oaid(S.id);refs=(S.referenced_works||[]).map(oaid);const rel=(S.related_works||[]).map(oaid);
+  jobs.citing=()=>J(oaU(`?filter=cites:${id}&per-page=50&select=${OASIM}`)).then(R);
+  if(refs.length)jobs.refs=()=>J(oaU(`?filter=openalex:${refs.slice(0,100).join("|")}&per-page=100&select=${OASIM}`)).then(R);
+  if(rel.length)jobs.related=()=>J(oaU(`?filter=openalex:${rel.slice(0,50).join("|")}&per-page=50&select=${OASIM}`)).then(R)}
+ if(SEED.doi)jobs.s2=()=>J(`https://api.semanticscholar.org/recommendations/v1/papers/forpaper/DOI:${encodeURIComponent(ndoi(SEED.doi))}?fields=${S2F.replace(",tldr","")}&limit=50`).then(d=>d.recommendedPapers||[]);
+ say("Gathering candidates from "+Object.keys(jobs).length+" routes…");
+ const names=Object.keys(jobs),out=await Promise.allSettled(names.map(n=>jobs[n]())),res={},fail=[];
+ names.forEach((n,i)=>{if(out[i].status==="fulfilled")res[n]=out[i].value;else fail.push(n)});
+ if(!res.sem&&!res.recent){const kw=((S&&S.keywords)||[]).slice(0,6).map(k=>`"${k.display_name.replace(/"/g,"")}"`);const q=kw.length?kw.join(" OR "):seedQuery(SEED);
+  say("Semantic search busy, using keyword search instead…");try{res.kw=R(await J(oaU(`?search=${encodeURIComponent(q)}${sf?"&filter="+sf:""}&per-page=50&select=${OASIM}`)))}catch(e){fail.push("kw")}}
+ // papers that cite the seed's more specific references and match its keywords (bibliographic coupling)
+ if(res.refs&&res.refs.length){const spec=res.refs.filter(w=>w.cited_by_count>2).sort((a,b)=>a.cited_by_count-b.cited_by_count).slice(0,25).map(w=>oaid(w.id));
+  const kw=((S&&S.keywords)||[]).slice(0,6).map(k=>`"${k.display_name.replace(/"/g,"")}"`);
+  if(spec.length&&kw.length){say("Following shared references…");
+   try{res.coupled=R(await J(oaU(`?filter=cites:${spec.join("|")},publication_year:>${yr-8}&search=${encodeURIComponent(kw.join(" OR "))}&per-page=50&select=${OASIM}`)))}catch(e){fail.push("coupled")}}}
+ // merge
+ const C=new Map(),seedKey=S?oaid(S.id):"",sk=keyOf(SEED);
+ for(const[n,lst]of Object.entries(res))lst.forEach((w,rk)=>{
+  let p;if(n==="s2"){p=fromS2(w);p.kw=[];p.refs=null;p.ok=true}else{if(oaid(w.id)===seedKey)return;p=fromOA(w);p.refs=w.referenced_works||[];p.kw=(w.keywords||[]).map(k=>k.display_name);p.ok=OKTYPES.has(w.type);p.oaid=oaid(w.id)}
+  if(!p.title)return;const k=keyOf(p);if(k===sk||nt(p.title)===nt(SEED.title)||(S&&nt(p.title)===nt(S.display_name)))return;
+  let c=C.get(k);if(!c){c={p,src:{}};C.set(k,c)}else if(c.p.src!=="OpenAlex"&&p.src==="OpenAlex"){const s2=c.p;c.p=p;if(!p.abstract)p.abstract=s2.abstract;p.tldr=s2.tldr}
+  else if(!c.p.tldr&&p.tldr)c.p.tldr=p.tldr;
+  if(!(n in c.src))c.src[n]=rk});
+ const cands=[...C.values()].filter(c=>c.p.ok);
+ if(!cands.length)return{list:[],n:0,fail,routes:Object.keys(res)};
+ // score
+ const M=marks(),ni=ARC.filter(i=>M.ni&&M.ni[i.id]),st=ARC.filter(i=>M.star&&M.star[i.id]);
+ const iTxt=i=>[i.title,i.summary,(i.topics||[]).join(" "),(i.methods||[]).join(" ")].join(" . ");
+ const seedDoc=toks([S?S.display_name:SEED.title,S?S.display_name:SEED.title,S?deinv(S.abstract_inverted_index):SEED.summary,((S&&S.keywords)||[]).map(k=>k.display_name).join(" ")].join(" . "));
+ const V=tfidf([seedDoc,...cands.map(c=>toks(docText(c.p))),...ni.map(i=>toks(iTxt(i))),...st.map(i=>toks(iTxt(i)))]);
+ const sv=V[0],cv=V.slice(1,1+cands.length),nv=V.slice(1+cands.length,1+cands.length+ni.length),tv=V.slice(1+cands.length+ni.length);
+ const srefs=new Set((S&&S.referenced_works)||[]);
+ cands.forEach((c,i)=>{const p=c.p,cos=dot(cv[i],sv);c.txt=p.abstract?cos:cos*1.5;
+  const r=p.refs||[];c.shared=r.filter(x=>srefs.has(x)).length;c.coup=r.length&&srefs.size?c.shared/Math.sqrt(r.length*srefs.size):0;
+  const sr=Math.min(...["sem","recent","kw"].filter(x=>x in c.src).map(x=>c.src[x]));c.sem=isFinite(sr)?1-sr/50:0;
+  c.s2=("s2"in c.src)?1-c.src.s2/50:0;c.link=("citing"in c.src||"refs"in c.src)?1:0;
+  c.ni=nv.length?Math.max(...nv.map(v=>dot(cv[i],v))):0;c.star=tv.length?Math.max(...tv.map(v=>dot(cv[i],v))):0});
+ const mx=Math.max(...cands.map(c=>c.txt))||1,mc=Math.max(...cands.map(c=>c.coup))||1,cl=(x,m)=>Math.min(x/(0.6*m),1);
+ cands.forEach(c=>{const routes=Object.keys(c.src).length;
+  c.score=.33*cl(c.txt,mx)+.27*c.sem+.2*Math.min(c.coup/(0.5*mc),1)+.07*c.link+.06*c.s2+.07*Math.min(routes-1,2)/2
+   +.05*cl(c.star,mx)-.25*Math.max(0,cl(c.ni,mx)-cl(c.txt,mx)*.5);
+  const why=[];if("sem"in c.src||"recent"in c.src||"kw"in c.src)why.push("close in meaning (#"+(1+Math.round((1-c.sem)*50))+")");
+  if(c.shared)why.push(`shares ${c.shared} reference${c.shared>1?"s":""}`);if("citing"in c.src)why.push("cites this paper");if("refs"in c.src)why.push("cited by this paper");
+  if("s2"in c.src)why.push("Semantic Scholar pick");if("related"in c.src)why.push("OpenAlex related");if(c.txt>.7*mx)why.push("strong word overlap");
+  if(c.ni>c.txt&&c.ni>.05)why.push("resembles a not-interested paper");c.p.why=why;c.p.score=c.score});
+ cands.sort((a,b)=>b.score-a.score);return{list:cands.map(c=>c.p),n:cands.length,fail,routes:Object.keys(res)}}
+const ROUTE={sem:"semantic",recent:"semantic (recent)",citing:"citing papers",refs:"references",related:"related",s2:"Semantic Scholar",coupled:"shared references",kw:"keyword search"};
+function docText(p){return[p.title,p.title,p.abstract,(p.kw||[]).join(" ")].join(" . ")}
 // ---------- run
-async function run(){const f=F();saveURL();const chain=[];
- if(MODE==="similar"&&SEED&&SEED.doi){chain.push(["Semantic Scholar recommendations",()=>s2Recs(SEED.doi,f)])}
- if(f.q)chain.push(["OpenAlex search",()=>oaSearch(f)],["Europe PMC search",()=>epSearch(f)],["Semantic Scholar search",()=>s2Search(f)]);
- if(MODE==="similar"&&SEED&&SEED.doi)chain.push(["OpenAlex related works",()=>oaRelated(SEED.doi,f)]); // noisy, so last resort
+async function run(){const f=F();saveURL();const notes=[];$("list").innerHTML="";
+ if(MODE==="similar"&&SEED){const say=t=>{$("status").textContent=t};
+  try{const ck="ndd-sim:"+(SEED._seedParam||keyOf(SEED))+"|"+[f.y1,f.y2,f.type,f.oa].join("|");let r=null;try{r=JSON.parse(sessionStorage.getItem(ck)||"null")}catch(e){}
+   if(!r){r=await similar(f,say);if(r.list.length&&!r.fail.length)try{sessionStorage.setItem(ck,JSON.stringify(r))}catch(e){}}
+   const kept=order(r.list.filter(p=>keep(p,f)),f).slice(0,f.n);
+   const fl=r.fail.length?` · <b>unavailable: ${esc(r.fail.map(x=>ROUTE[x]||x).join(", "))}</b>`:"";
+   if(kept.length){$("status").innerHTML=`${kept.length} results, ranked from ${r.n} candidates found via ${esc(r.routes.map(x=>ROUTE[x]||x).join(", "))}`+fl;
+    $("list").innerHTML=kept.map(card).join("");return}
+   notes.push(r.n?`${r.n} similar papers found, none passed your filters`:"no similar papers found")}
+  catch(e){notes.push("similar-paper search failed ("+(/fetch/i.test(e.message)?"blocked or rate-limited":e.message)+")")}
+  if(!f.q){$("status").innerHTML=`<b>${esc(notes.join("; "))}</b>`;$("list").innerHTML='<div class="empty">No results. Loosen a filter or try again in a minute (free APIs rate-limit).</div>';return}}
+ const chain=[];if(f.q)chain.push(["OpenAlex search",()=>oaSearch(f)],["Europe PMC search",()=>epSearch(f)],["Semantic Scholar search",()=>s2Search(f)]);
  if(!chain.length){$("status").textContent="Type a query first.";return}
- $("list").innerHTML="";const notes=[];
  for(const[name,fn]of chain){$("status").innerHTML=`Searching ${esc(name)}…`+(notes.length?` <b>(${esc(notes.join("; "))})</b>`:"");
   try{let raw=await fn();const seen=new Set();raw=raw.filter(p=>{const k=keyOf(p);if(!k||seen.has(k))return false;seen.add(k);return true});
    const all=raw.length,r=order(raw.filter(p=>keep(p,f)),f).slice(0,f.n);
@@ -144,6 +232,7 @@ function card(p){const k=keyOf(p);RES[k]=p;const A=inA[k],L=inS[k];
  ${p.authors&&p.authors.length?`<div class="au">${esc(auT(p.authors))}</div>`:""}
  <div class="m">${esc(p.venue||"")}${p.year?" · "+p.year:""}${p.cites!=null?" · "+p.cites+" citations":""}${p.doi?" · doi:"+esc(p.doi):""}${p.pdf?` · <a href="${esc(p.pdf)}" target="_blank" rel="noopener">PDF</a>`:""}</div>
  ${p.tldr?`<p class="tl"><b>TL;DR</b> ${esc(p.tldr)}</p>`:p.abstract?`<p class="tl"><b>FROM THE ABSTRACT</b> ${esc(snip(p.abstract))}</p>`:""}${p.abstract?`<details><summary>Abstract</summary><p>${esc(p.abstract)}</p></details>`:'<p class="m">No abstract available from this source.</p>'}
+ ${p.why&&p.why.length?`<div class="why">Why: ${p.why.map(esc).join(" · ")}</div>`:""}
  <div class="acts">${A||L?"":`<a class="${sent[k]?"sent":"mochi"}" data-send="${esc(k)}" href="${esc(mochi(p))}" title="Email Mochi: verify, summarise and add to your Shortlist">${sent[k]?"✓ Sent to Mochi":"✉ Send to Mochi"}</a>`}
  ${p.doi?`<a href="search.html?seed=${encodeURIComponent(p.doi)}" target="_blank" rel="noopener">⌕ More like this</a>`:""}</div></article>`}
 document.addEventListener("click",e=>{const a=e.target.closest("[data-send]");if(a){sent[a.dataset.send]=Date.now();try{localStorage.setItem("ndd-search-sent",JSON.stringify(sent))}catch(x){}setTimeout(()=>{a.className="sent";a.textContent="✓ Sent to Mochi"},300)}
@@ -152,7 +241,8 @@ function setMode(m){MODE=m;$("msim").classList.toggle("on",m==="similar");$("mke
 // ---------- URL state
 function saveURL(){const p=new URLSearchParams();if(SEED)p.set("seed",SEED._seedParam);p.set("mode",MODE);FIELDS.forEach(k=>{const v=$(k).value.trim();if(v&&!(k==="sort"&&v==="relevance")&&!(k==="n"&&v==="20"))p.set(k,v)});if($("oa").checked)p.set("oa","1");
  history.replaceState(null,"","?"+p.toString())}
-function seedQuery(s){const tags=[...(s.drug_groups||[]),...(s.modality_groups||[])].filter(x=>x!=="Non-hal").map(x=>x.replace(/\s*\(.*\)/,""));
+function seedQuery(s){if(s._oa&&s._oa.display_name){const w=String(s._oa.display_name).replace(/<[^>]+>/g," ").replace(/[^\p{L}\p{N}\- ]/gu," ").split(/\s+/).filter(x=>x.length>3&&!STOP.has(x.toLowerCase()));return w.slice(0,7).join(" ")}
+ const tags=[...(s.drug_groups||[]),...(s.modality_groups||[])].filter(x=>x!=="Non-hal").map(x=>x.replace(/\s*\(.*\)/,""));
  const w=String(s.title||"").replace(/[^\p{L}\p{N}\- ]/gu," ").split(/\s+/).filter(x=>x.length>3&&!STOP.has(x.toLowerCase())&&!tags.some(t=>t.toLowerCase()===x.toLowerCase()));
  return [...tags,...w].slice(0,tags.length?6:8).join(" ")}
 function seedCard(s){$("seedbox").innerHTML=`<div class="box seed"><span class="lab">Seed paper${s._from?" · "+esc(s._from):""}</span><h3>${s.url?`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`:esc(s.title)}</h3>
@@ -164,14 +254,14 @@ async function init(){const P=new URLSearchParams(location.search);
  const sd=P.get("seed");
  if(sd){const k=ndoi(sd);SEED=ARC.find(i=>i.id===sd||(i.doi&&ndoi(i.doi)===k));if(SEED)SEED._from="from your archive";
   if(!SEED){SEED=SL.find(i=>i.id===sd||(i.doi&&ndoi(i.doi)===k));if(SEED)SEED._from="from your shortlist"}
-  if(!SEED&&/^10\./.test(k)){try{const w=await J(`https://api.openalex.org/works/doi:${encodeURIComponent(k)}?select=${OASEL}&${OAM}`);const o=fromOA(w);SEED={...o,pub_date:o.date,_from:"looked up on OpenAlex"}}catch(e){SEED={title:"doi:"+k,doi:k,authors:[],_from:"DOI only"}}}
-  if(SEED){SEED._seedParam=sd;seedCard(SEED)}}
- if(!SEED||!SEED.doi){$("msim").disabled=true;$("msim").title="Needs a seed paper with a DOI"}
+  if(!SEED&&/^10\./.test(k)){try{const w=await J(oaU(`/doi:${encodeURIComponent(k)}?select=${OASIM},related_works`));const o=fromOA(w);SEED={...o,pub_date:o.date,_from:"looked up on OpenAlex",_oa:w}}catch(e){SEED={title:"doi:"+k,doi:k,authors:[],_from:"DOI only"}}}
+  if(SEED){SEED._seedParam=sd;seedCard(SEED);await seedOA()}}
+ if(!SEED){$("msim").disabled=true;$("msim").title="Needs a seed paper"}
  FIELDS.forEach(k=>{if(P.get(k))$(k).value=P.get(k)});if(P.get("oa"))$("oa").checked=true;
  if(!$("q").value&&SEED)$("q").value=seedQuery(SEED);
- setMode(P.get("mode")||(SEED&&SEED.doi?"similar":"keyword"));if(MODE==="similar"&&$("msim").disabled)setMode("keyword");
+ setMode(P.get("mode")||(SEED?"similar":"keyword"));if(MODE==="similar"&&$("msim").disabled)setMode("keyword");
  if(SEED||P.get("q"))run();else $("status").textContent="Type a query and press Search, or open this page from a paper's \"Search for more like this\" button."}
-$("go").onclick=run;$("q").addEventListener("keydown",e=>{if(e.key==="Enter")run()});
+$("go").onclick=run;$("oakey").value=OAKEY();$("oakeysave").onclick=()=>{try{localStorage.setItem("ndd-openalex-key",$("oakey").value.trim())}catch(e){}$("oakeysave").textContent="Saved"};$("q").addEventListener("keydown",e=>{if(e.key==="Enter")run()});
 $("reset").onclick=()=>{["y1","y2","venue","minc","inc","exc"].forEach(k=>$(k).value="");$("type").value="";$("sort").value="relevance";$("n").value="20";$("oa").checked=false;saveURL()};
 init();
 </script></body></html>
