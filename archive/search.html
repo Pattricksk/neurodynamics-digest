@@ -56,10 +56,8 @@ details{margin-top:6px}summary{cursor:pointer;font-family:var(--mono);font-size:
 <details class="m" style="margin-top:10px"><summary>OpenAlex API key (optional)</summary><p class="m">Without a key OpenAlex allows about 30 "Similar" searches a day from your connection. A free key from openalex.org raises that about tenfold. It is stored only in this browser.</p><input id="oakey" type="password" autocomplete="off" style="background:var(--panel2);color:var(--tx);border:1px solid var(--line);padding:5px;width:320px"> <button id="oakeysave" style="cursor:pointer;background:var(--panel2);border:1px solid var(--line);color:var(--mut);padding:4px 8px">Save</button></details>
 </div>
 <div id="status"></div><div id="list"></div>
-<p class="m">"Send to Mochi" opens an email request. Mochi checks the paper, writes it up and puts it on your <a href="shortlist.html">Shortlist</a>, not the archive. Only papers you promote from the Shortlist enter the archive.</p>
 </main>
 <script>
-const MAIL="pk-neuro-digest@mail.grokbot.com";
 const S2F="title,authors,year,venue,abstract,tldr,externalIds,url,openAccessPdf,citationCount,publicationTypes,publicationDate";
 const $=id=>document.getElementById(id),esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const nt=t=>String(t||"").toLowerCase().replace(/<[^>]+>/g,"").replace(/[^a-z0-9]/g,"").slice(0,80);
@@ -220,10 +218,6 @@ function coins(p){const k=(a,b)=>a+"="+encodeURIComponent(b),q=["ctx_ver=Z39.88-
  if(p.venue)q.push(k("rft.jtitle",p.venue));(p.authors||[]).forEach(a=>q.push(k("rft.au",a)));if(p.date||p.year)q.push(k("rft.date",p.date||p.year));if(p.doi)q.push(k("rft_id","info:doi/"+p.doi));if(p.url)q.push(k("rft_id",p.url));return q.join("&")}
 const snip=t=>{t=t.replace(/^\s*(abstract|summary)\s*[:.]?\s*/i,"");const m=t.match(/^(.{60,280}?[.!?])\s/);return m?m[1]:t.length>280?t.slice(0,277)+"…":t};
 const auT=a=>(a||[]).length>6?a.slice(0,6).join(", ")+` +${a.length-6} more`:(a||[]).join(", ");
-function mochi(p){const cut=(s,n)=>s.length>n?s.slice(0,n-1)+"…":s;
- const body=[`Title: ${cut(p.title,300)}`,`Authors: ${cut(auT(p.authors),300)}`,`Year: ${p.year||"?"}`,`Venue: ${cut(p.venue||"?",150)}`,`DOI/URL: ${p.doi?"https://doi.org/"+p.doi:p.url}`,
-  `Seed paper: ${SEED?cut(SEED.title,200):"(keyword search: "+cut($("q").value,150)+")"}`,`Found via: ${p.src}`,"","My notes: "].join("\n");
- return `mailto:${MAIL}?subject=${encodeURIComponent("Shortlist add request")}&body=${encodeURIComponent(body)}`}
 let RES={};
 function card(p){const k=keyOf(p);RES[k]=p;const A=inA[k],L=inS[k];
  return `<article class="card" style="--c:${A?"var(--grn)":L?"var(--amb)":"#7fc0ee"}"><span class="Z3988" title="${esc(coins(p))}"></span>
@@ -233,9 +227,8 @@ function card(p){const k=keyOf(p);RES[k]=p;const A=inA[k],L=inS[k];
  <div class="m">${esc(p.venue||"")}${p.year?" · "+p.year:""}${p.cites!=null?" · "+p.cites+" citations":""}${p.doi?" · doi:"+esc(p.doi):""}${p.pdf?` · <a href="${esc(p.pdf)}" target="_blank" rel="noopener">PDF</a>`:""}</div>
  ${p.tldr?`<p class="tl"><b>TL;DR</b> ${esc(p.tldr)}</p>`:p.abstract?`<p class="tl"><b>FROM THE ABSTRACT</b> ${esc(snip(p.abstract))}</p>`:""}${p.abstract?`<details><summary>Abstract</summary><p>${esc(p.abstract)}</p></details>`:'<p class="m">No abstract available from this source.</p>'}
  ${p.why&&p.why.length?`<div class="why">Why: ${p.why.map(esc).join(" · ")}</div>`:""}
- <div class="acts">${A||L?"":`<a class="${sent[k]?"sent":"mochi"}" data-send="${esc(k)}" href="${esc(mochi(p))}" title="Email Mochi: verify, summarise and add to your Shortlist">${sent[k]?"✓ Sent to Mochi":"✉ Send to Mochi"}</a>`}
- ${p.doi?`<a href="search.html?seed=${encodeURIComponent(p.doi)}" target="_blank" rel="noopener">⌕ More like this</a>`:""}</div></article>`}
-document.addEventListener("click",e=>{const a=e.target.closest("[data-send]");if(a){sent[a.dataset.send]=Date.now();try{localStorage.setItem("ndd-search-sent",JSON.stringify(sent))}catch(x){}setTimeout(()=>{a.className="sent";a.textContent="✓ Sent to Mochi"},300)}
+ <div class="acts">${p.doi?`<a href="search.html?seed=${encodeURIComponent(p.doi)}" target="_blank" rel="noopener">⌕ More like this</a>`:""}</div></article>`}
+document.addEventListener("click",e=>{
  const m=e.target.closest("[data-mode]");if(m&&!m.disabled){setMode(m.dataset.mode);run()}});
 function setMode(m){MODE=m;$("msim").classList.toggle("on",m==="similar");$("mkey").classList.toggle("on",m==="keyword")}
 // ---------- URL state
