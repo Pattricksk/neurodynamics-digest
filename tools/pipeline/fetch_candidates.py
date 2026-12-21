@@ -11,9 +11,9 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import HERE, NEWS, norm_doi, norm_title, strip_accents, load_jsonl, daterange_ok
-import sources, biorxiv_top
+import sources, biorxiv_top, extra, difflib
 
-ALL_SOURCES = ["pubmed", "europepmc", "openalex", "biorxiv", "medrxiv", "arxiv", "clinicaltrials", "biorxiv_top"]
+ALL_SOURCES = ["crossref", "oa_cites", "oa_authors", "pubmed", "europepmc", "openalex", "biorxiv", "medrxiv", "arxiv", "clinicaltrials", "biorxiv_top"]
 DROP_RE = re.compile(r"^(abstracts? (of|from)|proceedings of|abstract book|correction|corrigendum|erratum|retraction|retracted|expression of concern|withdrawn|notice of|author correction|publisher correction)", re.I)
 DROP_PT = {"Congress", "Published Erratum", "Retraction of Publication", "Retracted Publication", "Expression of Concern", "erratum", "retraction", "paratext"}
 LOW_PT = {"Editorial", "Comment", "Letter", "News", "editorial", "letter", "comment", "Interview", "Biography", "Congress"}
@@ -45,6 +45,27 @@ def exclusions():
         for m in re.finditer(r"10\.\d{4,9}/[^\s)\]>\"'<,;]+", open(sl, encoding="utf-8").read()):
             dois.add(norm_doi(m.group(0)))
     return dois, titles
+
+CORE_TYPES = {"paper", "preprint", "review"}
+def core_archive():
+    rows = load_jsonl(os.path.join(NEWS, "archive/items.jsonl"))
+    return [r for r in rows if r.get("doi") and r.get("item_type") in CORE_TYPES and not str(r.get("issue", "")).startswith("TEST")]
+
+def seed_dois():
+    # every paper, preprint and review already featured (excluding reviews lost good finds in the 21 Dec 2026 test)
+    return sorted({norm_doi(r["doi"]) for r in core_archive()})
+
+def cache_dir():
+    d = os.path.join(HERE, "out", "_cache"); os.makedirs(d, exist_ok=True); return d
+
+def published_version_of(title, arch_titles):
+    t = norm_title(title)
+    if len(t) < 30:
+        return None
+    for at, row in arch_titles:
+        if abs(len(at) - len(t)) < 40 and difflib.SequenceMatcher(None, t, at).ratio() > 0.85:
+            return row
+    return None
 
 # ---------------- preferences ----------------
 def preferences():
@@ -209,7 +230,7 @@ def is_review(rec):
     return bool(REVIEW_ABS_RE.search((rec.get("abstract") or "")[:600]))
 
 # ---------------- merge ----------------
-SOURCE_PREF = {"pubmed": 0, "europepmc": 1, "openalex": 2, "biorxiv": 3, "medrxiv": 3, "europepmc-preprint": 4, "arxiv": 3}
+SOURCE_PREF = {"pubmed": 0, "europepmc": 1, "openalex": 2, "biorxiv": 3, "medrxiv": 3, "europepmc-preprint": 4, "arxiv": 3, "crossref": 2, "openalex-cites": 2, "openalex-authors": 2}
 def merge(all_recs):
     by_doi, by_title, merged = {}, {}, []
     for r in all_recs:
@@ -234,6 +255,8 @@ def merge(all_recs):
             for k in ("title", "authors", "venue", "date", "url", "source"):
                 if r.get(k):
                     hit[k] = r[k]
+        if r.get("cites_seeds") and not hit.get("cites_seeds"):
+            hit["cites_seeds"] = r["cites_seeds"]
         if d and not hit.get("doi"):
             hit["doi"] = d
         if d:
@@ -258,6 +281,7 @@ def main():
     t0 = time.time()
     stats = {"window": [str(start), str(end)], "generated": dt.datetime.now().isoformat(timespec="seconds"), "sources": {}, "failures": {}}
     bulk = cfg["bulk_sources"]
+    LB = start - dt.timedelta(days=14)   # lookback for citation/author tracking
     jobs = {
         "pubmed": lambda: sources.pubmed(cfg, start, end, log),
         "europepmc": lambda: sources.europepmc(cfg, start, end, log),
@@ -267,6 +291,9 @@ def main():
         "arxiv": lambda: sources.arxiv(bulk["arxiv_categories"], start, end, log),
         "clinicaltrials": lambda: sources.clinicaltrials(cfg, start, end, log),
         "biorxiv_top": lambda: biorxiv_top.load(log),
+        "crossref": lambda: extra.crossref_watch(start, end, log, os.path.join(cache_dir(), "issn_cache.json")),
+        "oa_cites": lambda: extra.openalex_citations(seed_dois(), LB, end, log),
+        "oa_authors": lambda: extra.openalex_authors(cfg["named_researchers"]["people"], LB, end, log, os.path.join(cache_dir(), "author_cache.json")),
     }
     def run(name):
         ts = time.time()
@@ -317,7 +344,59 @@ def main():
         if r["source"] in ("biorxiv", "medrxiv", "arxiv") and not daterange_ok(r.get("date", ""), start, end):
             dropped["outside_window"] += 1; droplog.write(f"outside_window\t{r.get('doi')}\t{r['title']}\n"); continue
         kept.append(r)
+    seen_path = os.path.join(cache_dir(), "seen.tsv")
+    seen = {l.split("\t", 1)[0] for l in open(seen_path, encoding="utf-8")} if os.path.exists(seen_path) else set()
+    LOOKBACK_ONLY = {"openalex-cites", "openalex-authors"}
+    kept2 = []
+    for r in kept:
+        if set(r["sources"]) <= LOOKBACK_ONLY and (r.get("date") or "9999")[:10] < str(start) and \
+                (r.get("doi") or norm_title(r["title"])) in seen:
+            dropped["lookback_already_shortlisted"] += 1
+            droplog.write(f"lookback_already_shortlisted\t{r.get('doi')}\t{r['title']}\n"); continue
+        kept2.append(r)
+    kept = kept2
+    arch_pre = [(norm_title(x["title"]), x) for x in core_archive()]
+    kept2 = []
+    for r in kept:
+        hit = published_version_of(r["title"], arch_pre)
+        if hit:
+            dropped["other_version_already_featured"] += 1
+            droplog.write(f"other_version_already_featured\t{r.get('doi')}\t{r['title']}\t(issue {hit.get('issue')}: {hit.get('doi')})\n"); continue
+        kept2.append(r)
+    kept = kept2
     stats["dropped"] = dict(dropped)
+
+    # drop bulk-feed records (preprint servers, journal watchlist) that match nothing in the brief, before the costly steps
+    sc = cfg["scoring"]
+    kept2 = []
+    for r in kept:
+        if r["source"] in ("biorxiv", "medrxiv", "arxiv", "crossref") and not set(r["sources"]) & {"pubmed", "europepmc", "openalex", "europepmc-preprint", "openalex-cites", "openalex-authors"}:
+            text = (r["title"] or "") + " " + (r.get("abstract") or "")[:1500]
+            gs = group_scores(cfg, r)
+            decay = sc.get("group_decay", [1.0])
+            kw = sum(v * (decay[i] if i < len(decay) else decay[-1]) for i, v in enumerate(sorted(gs.values(), reverse=True)))
+            if kw + modality(cfg, r["title"] or "", text)[1] < bulk["min_keyword_score"] or not gs:
+                dropped["bulk_below_keyword_threshold"] += 1; droplog.write(f"bulk_below_keyword_threshold\t{r.get('doi')}\t{r['title']}\n"); continue
+        kept2.append(r)
+    kept = kept2
+
+    # semantic similarity (local embeddings) to the interest profile: past featured papers + liked signals
+    prof = core_archive()
+    liked_txt, _dis = preferences()
+    ptexts = [("A%d" % i, f'{x["title"]}. {x.get("summary") or ""}') for i, x in enumerate(prof)] + \
+             [("L%d" % i, t) for i, (t, w) in enumerate(liked_txt) if w >= 1.0]
+    ctexts = [("C%d" % i, f'{r["title"]}. {(r.get("abstract") or "")[:1000]}') for i, r in enumerate(kept)]
+    emb = extra.embed(ptexts + ctexts, log, os.path.join(cache_dir(), "models"))
+    pvecs = [emb[k] for k, _ in ptexts if k in emb]
+    raw_sem = {}
+    for (k, _), r in zip(ctexts, kept):
+        if k in emb and pvecs:
+            sims = sorted((extra.cos(emb[k], p) for p in pvecs), reverse=True)[:5]
+            raw_sem[id(r)] = sum(sims) / len(sims)
+    vals = sorted(raw_sem.values())
+    med = vals[len(vals) // 2] if vals else 0; p95 = vals[int(len(vals) * 0.95)] if vals else 1
+    stats["semantic"] = {"model": extra.EMB_MODEL, "profile_texts": len(pvecs), "embedded_candidates": len(raw_sem),
+                         "median": round(med, 3), "p95": round(p95, 3)}
 
     # TF-IDF vs archive + preferences
     arch = load_jsonl(os.path.join(NEWS, "archive/items.jsonl")) + load_jsonl(os.path.join(NEWS, "archive/shortlist.jsonl"))
@@ -341,7 +420,7 @@ def main():
         mod, mbonus = modality(cfg, r["title"] or "", text)
         decay = sc.get("group_decay", [1.0])
         kw = sum(v * (decay[i] if i < len(decay) else decay[-1]) for i, v in enumerate(sorted(gs.values(), reverse=True)))
-        if r["source"] in ("biorxiv", "medrxiv", "arxiv") and not set(r["sources"]) & {"pubmed", "europepmc", "openalex", "europepmc-preprint"}:
+        if r["source"] in ("biorxiv", "medrxiv", "arxiv", "crossref") and not set(r["sources"]) & {"pubmed", "europepmc", "openalex", "europepmc-preprint", "openalex-cites", "openalex-authors"}:
             if kw + mbonus < bulk["min_keyword_score"] or not gs:
                 dropped["bulk_below_keyword_threshold"] += 1; droplog.write(f"bulk_below_keyword_threshold\t{r.get('doi')}\t{r['title']}\n"); continue
         named = named_hits(cfg, r.get("authors") or [])
@@ -360,6 +439,8 @@ def main():
         parts = {"keywords": round(kw, 2), "modality": mbonus, "named": cfg["named_researchers"]["weight"] if named else 0.0,
                  "top_venue_bonus": vb, "current_analyses": ca, "biorxiv_top": rb, "archive_sim": round(sc["tfidf_archive_weight"] * sim, 2),
                  "liked": round(sc["liked_weight"] * lik, 2), "disliked": round(sc["disliked_weight"] * dis, 2),
+                 "semantic": round(sc.get("semantic_weight", 0.0) * max(-0.3, min(1.0, (raw_sem.get(id(r), med) - med) / max(p95 - med, 1e-6))), 2),
+                 "cites_core": sc.get("cites_bonus", 1.5) if "openalex-cites" in r["sources"] else 0.0,
                  "no_abstract": sc["no_abstract_penalty"] if len(r.get("abstract") or "") < 100 else 0.0,
                  "low_type": -2.0 if set(r.get("pubtypes") or []) & LOW_PT else 0.0}
         if sc.get("engineering_re") and re.search(sc["engineering_re"], text, re.I) and not (gs.get("psychedelic_any") or gs.get("psychedelic_imaging")):
@@ -372,7 +453,7 @@ def main():
                 parts["stale_pubdate"] = sc["stale_penalty"]   # newly indexed but published long ago
         except ValueError:
             pass
-        if not gs and not named:
+        if not gs and not named and "openalex-cites" not in r["sources"]:
             parts["off_topic"] = -3.0   # matched nothing in the brief (e.g. only via generic venue query)
         score = round(sum(parts.values()), 2)
         rev = is_review(r)
@@ -382,7 +463,8 @@ def main():
                        "is_preprint": r["source"] in ("biorxiv", "medrxiv", "arxiv", "europepmc-preprint") or "preprint" in (r.get("pubtypes") or []),
                        "score": score, "score_parts": parts, "matched_queries": sorted(gs, key=lambda k: -gs[k]),
                        "api_queries": sorted(r["groups"]), "modality": mod, "named_researchers": named,
-                       "biorxiv_top_rank": rk, "archive_similarity": round(sim, 3)})
+                       "biorxiv_top_rank": rk, "archive_similarity": round(sim, 3),
+                       "semantic_sim": round(raw_sem.get(id(r), 0), 3), "cites_seeds": r.get("cites_seeds", [])})
     stats["dropped"] = dict(dropped); droplog.close()
     scored.sort(key=lambda x: -x["score"])
     primary = [x for x in scored if not x["is_review"]]
@@ -421,7 +503,10 @@ def main():
     json.dump({"window": [str(start), str(end)], "reviews": revs}, open(os.path.join(outdir, "reviews.json"), "w"), indent=1, ensure_ascii=False)
     with open(os.path.join(outdir, "pool.jsonl"), "w", encoding="utf-8") as f:   # every scored item, for auditing/A-B comparison
         for x in scored:
-            f.write(json.dumps({k: x[k] for k in ("score", "title", "doi", "url", "venue", "date", "is_review", "matched_queries", "score_parts", "sources")}, ensure_ascii=False) + "\n")
+            f.write(json.dumps({k: x[k] for k in ("score", "title", "doi", "url", "venue", "date", "is_review", "matched_queries", "score_parts", "sources", "semantic_sim", "cites_seeds")} | {"abstract": x["abstract"][:800]}, ensure_ascii=False) + "\n")
+    with open(seen_path, "a", encoding="utf-8") as f:   # so look-back items already shown aren't shown again
+        for x in cands + revs:
+            f.write(f'{x.get("doi") or norm_title(x["title"])}\t{end}\n')
     json.dump(stats, open(os.path.join(outdir, "stats.json"), "w"), indent=1, ensure_ascii=False)
     write_md(os.path.join(outdir, "candidates.md"), start, end, cands, revs, trials, btop_out, stats)
     log(f"done in {stats['runtime_seconds']}s: {len(cands)} candidates, {len(revs)} reviews, {len(trials)} trials -> {outdir}")

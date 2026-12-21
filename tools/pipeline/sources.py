@@ -1,7 +1,7 @@
 """One function per scholarly source. Each returns (records, info) and raises on total failure.
 A record: dict(title, authors[list of 'Given Surname'], venue, date, doi, url, abstract, source, pubtypes[list], groups[set])."""
 import os, re, time, datetime as dt, xml.etree.ElementTree as ET
-from common import get, post, clean, norm_doi, MAILTO, FetchError
+from common import get, post, clean, norm_doi, MAILTO, FetchError, openalex_key
 
 def _fill(q, cfg):
     for k in ("psychedelic_terms", "imaging_terms"):
@@ -20,7 +20,7 @@ def group_query(g, cfg, source):
 # ---------------- PubMed ----------------
 EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
 def _ncbi_params(extra):
-    p = {"tool": "ndd-pipeline", "email": MAILTO, **extra}
+    p = {"tool": "ndd-pipeline", **({"email": MAILTO} if MAILTO else {}), **extra}
     if os.environ.get("NCBI_API_KEY"):
         p["api_key"] = os.environ["NCBI_API_KEY"]
     return p
@@ -173,10 +173,10 @@ def openalex(cfg, start, end, log):
         q = group_query(g, cfg, "openalex")
         q = q.replace("*", "")
         params = {"filter": f"title_and_abstract.search:{q},from_publication_date:{start},to_publication_date:{end}",
-                  "per-page": 100, "mailto": MAILTO,
+                  "per-page": 100, **({"mailto": MAILTO} if MAILTO else {}),
                   "select": "id,doi,display_name,publication_date,type,primary_location,authorships,abstract_inverted_index"}
-        if os.environ.get("OPENALEX_API_KEY"):
-            params["api_key"] = os.environ["OPENALEX_API_KEY"]
+        if openalex_key():
+            params["api_key"] = openalex_key()
         try:
             r = get(OA, params=params, timeout=45)
             info["queries"] += 1

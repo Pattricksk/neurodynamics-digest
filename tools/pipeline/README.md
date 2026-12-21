@@ -16,6 +16,14 @@ Outputs in `out/<end>/`:
 
 ## Sources
 PubMed, Europe PMC, OpenAlex, bioRxiv/medRxiv API (v1 only), arXiv q-bio.NC, ClinicalTrials.gov v2, and biorxiv-top (usage.json from the GitHub data branch, recomputed like notebook.py).
+Added 21 Dec 2026 (extra.py), after an A/B re-run of 14-20 Dec:
+- Crossref journal watchlist (~50 core journals, by DOI-registration date, so online-first papers are seen before PubMed indexes them).
+- OpenAlex citation tracking: new papers citing any primary paper already featured in the archive (2-week look-back; look-back items already listed in an earlier week are skipped via out/_cache/seen.tsv). Score bonus `scoring.cites_bonus`.
+- Named researchers tracked by OpenAlex author ID (catches preprints and every venue).
+- Preprint/published matching: a new version of a paper already in the archive is dropped (logged in dropped.tsv).
+- Semantic ranking: local embeddings (fastembed, BAAI/bge-small-en-v1.5) of each candidate vs past featured papers and liked signals; weight `scoring.semantic_weight`.
+- OpenAlex API key: $OPENALEX_API_KEY or a private key file outside the repo (never commit it).
+
 Each source runs in its own try/except, so one failure is logged in stats.json and the run carries on.
 
 ## Tuning: everything lives in queries.json

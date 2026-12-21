@@ -4,8 +4,8 @@ import requests
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 NEWS = os.path.dirname(HERE)
-MAILTO = os.environ.get("NDD_MAILTO", "sender-inbox@example.invalid")  # set to the sender inbox (used as polite-pool contact for APIs)
-UA = f"ndd-pipeline/0.2 (Neurodynamics Digest; mailto:{MAILTO})"
+MAILTO = os.environ.get("NDD_MAILTO", "")  # optional polite-pool contact for APIs; left out when empty
+UA = f"ndd-pipeline/0.3 (Neurodynamics Digest; mailto:{MAILTO})" if MAILTO else "ndd-pipeline/0.3 (Neurodynamics Digest)"
 
 _session = None
 def session():
@@ -86,3 +86,13 @@ def daterange_ok(d, start, end):
     except Exception:
         return True  # unknown date: keep (API already filtered by window)
     return start <= x <= end
+
+
+def openalex_key():
+    """OpenAlex API key: $OPENALEX_API_KEY, else the private key file (never committed). '' if none."""
+    k = os.environ.get("OPENALEX_API_KEY", "").strip()
+    if not k:
+        p = os.environ.get("OPENALEX_KEY_FILE", "/mnt/project-files/secrets/openalex_key")
+        if os.path.exists(p):
+            k = open(p).read().strip()
+    return k
