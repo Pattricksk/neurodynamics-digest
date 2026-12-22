@@ -1,0 +1,757 @@
+{
+"start": "2026-12-14",
+"end": "2026-12-20",
+"posts": [
+{
+"id": "10.64898/2026.12.17.774779",
+"title": "Delayed changes in model-derived corticothalamic parameters after a 10-Hz tACS protocol in disorders of consciousness: an exploratory longitudinal neural field modelling study",
+"authors": [
+"Pablo Nùñez",
+"Béatrice P. De Koninck",
+"Lin Congyu",
+"Catherine Duclos",
+"Olivia Gosseries",
+"Stefanie Blain‐Moraes",
+"Steven Laureys",
+"Louis De Beaumont",
+"Prejaas K. B. Tewarie"
+],
+"venue": "bioRxiv",
+"date": "2026-12-18",
+"url": "https://doi.org/10.64898/2026.12.17.774779",
+"abstract": "Background. Mechanistic markers of non invasive brain stimulation (NIBS)-induced change are lacking in disorders of consciousness (DoC). We combined longitudinal high-density EEG with a corticothalamic neural field model (NFM) to track loop-level parameters changes during and after a 5-day, 10-Hz transcranial alternating current stimulation (tACS) protocol in patients with severe brain injury. Methods. Longitudinal resting-state EEG recordings were combined with a biophysical corticothalamic neural field model in 11 patients with acute DoC who underwent a 5-day, 10-Hz tACS protocol (active n = 6, sham n = 5). EEG was recorded before and after each tACS session, and 24 hours and 7 days after the protocol. Results. One week post-protocol, large between-group effect sizes were observed for the corticothalamic and intrathalamic loop gains, while no between-group difference was detected during the five stimulation days. The synaptic decay rate increased in both groups and was positively associated with within-participant CRS-R total scores after adjustment for session, with arousal the only subscale with a significant association. Conclusion. Though exploratory, these results indicate that loop-level corticothalamic parameters can be tracked longitudinally after acute severe brain injury, that larger between-group contrasts after tACS may be observed at a delayed follow-up, and that the parameters tracking behavioural responsiveness differ from those showing the largest between-group differences.",
+"preprint": true,
+"review": false,
+"modality": "EEG/MEG"
+},
+{
+"id": "10.3389/fnhum.2026.1959658",
+"title": "Multiscale EEG characterization of transient oscillatory burst dynamics and aperiodic cortical organization during structured heartfulness meditation",
+"authors": [
+"Gyaneshwar Singh",
+"Deepeshwar Singh"
+],
+"venue": "Frontiers in human neuroscience",
+"date": "2026-12-01",
+"url": "https://doi.org/10.3389/fnhum.2026.1959658",
+"abstract": "Introduction: Neural activity reflects interactions between transient oscillatory events and scale-free aperiodic processes. Although meditation has been associated with oscillatory changes, transient bursts and aperiodic dynamics have rarely been examined simultaneously. We applied a multiscale EEG framework to characterize these dynamics across phases of structured Heartfulness meditation. Methods: High-density EEG was recorded from 29 participants comprising long-term meditators, short-term meditators, and meditation-naïve controls during a seven-phase protocol. Burst-related features were extracted from Hilbert-transform-derived amplitude envelopes, and broadband aperiodic slope was estimated using spectral parameterization. Linear mixed-effects models evaluated phase, group, band, and region effects, while generalized additive models characterized nonlinear patterns across ordered phases. Sensitivity analyses examined detection thresholds, aggregation, regional and frequency-band heterogeneity, and burst-aperiodic coupling. Results: Significant Phase × Group interactions were observed for Burst Rate, Power Spike Rate, Peak Rate, and Burst Occupancy, but not Burst Duration, Peak Amplitude, Power Spike Magnitude, or Band Power after false discovery rate correction. Regional heterogeneity was not supported. Significant Phase × Group × Band interactions were observed for Burst Rate, Burst Duration, Power Spike Rate, Peak Rate, and Burst Occupancy. Generalized additive models identified nonlinear phase-associated patterns in four burst measures. Aperiodic slope showed a significant Phase × Group interaction, with long-term meditators differing from both controls and short-term meditators in model-based pairwise comparisons. Coupling analyses identified phase-associated relationships between aperiodic slope and burst measures across frequency bands. Discussion: Transient burst measures and aperiodic slope provide complementary information for characterizing EEG variation during structured Heartfulness meditation. Combining these measures may offer a useful multiscale framework for investigating EEG organization. However, because the protocol followed a fixed sequence, phase-associated patterns cannot be separated from elapsed recording time or phase order and should not be interpreted as causal effects of individual meditation states.",
+"preprint": false,
+"review": false,
+"modality": "EEG/MEG"
+},
+{
+"id": "10.1159/sfn/aeuag019.230",
+"title": "Biophysical Modeling of Resting-State MEG for Seizure Onset Zone Localization",
+"authors": [
+"Balu Krishnan",
+"Himanshu Kumar",
+"Guhan Seshadri",
+"Richard E. Burgess",
+"Andreas V. Alexopoulos",
+"Hiroatsu Murakami"
+],
+"venue": "Stereotactic and Functional Neurosurgery",
+"date": "2026-12-16",
+"url": "https://doi.org/10.1159/sfn/aeuag019.230",
+"abstract": "Introduction The success of epilepsy surgery hinges on the precise localization of the seizure onset zone (SOZ). While intracranial EEG (iEEG) remains the gold standard, its invasiveness and the necessity of capturing spontaneous seizures present significant clinical burdens. This study leverages biophysical neural mass modeling to extract “hidden” physiological markers from non-invasive awake resting-state MEG, potentially offering a safer alternative for pre-surgical mapping. Methods The study analyzed awake resting-state MEG from 20 patients who achieved Engel Class I (seizure freedom) post-resection. Using the surgically removed tissue as the definitive SOZ, the team modeled 159 brain regions to estimate four local parameters: gei : Excitatory-inhibitory coupling. gii : Inhibitory self-regulation. τe / τi: Synaptic time constants. Regional parameters were optimized by correlating modeled power spectra with empirical MEG data. Statistical significance was determined via Cohen’s d and 10,000-iteration permutation testing. Results Surgically validated SOZs demonstrated a clear excitatory-inhibitory (E/I) imbalance compared to healthy tissue: Hyper-excitability: SOZ regions showed significantly elevated gei (d = +0.67), reflecting increased excitatory drive. Disinhibition: There was a marked reduction in gii (d = -0.55), indicating a failure of local inhibitory self-control. Surgical Accuracy: A composite score of these parameters yielded a 2.6-fold improvement over chance for SOZ localization, identifying the target region successfully in 100% of the patient cohort. Conclusions Resting-state MEG modeling provides a high-fidelity, non-invasive “snapshot” of the cortical irritability that defines the SOZ. By identifying specific E/I signatures, neurosurgeons can gain objective, mechanistically grounded data to guide resection boundaries or electrode placement, potentially reducing the need for prolonged inpatient seizure monitoring.",
+"preprint": false,
+"review": false,
+"modality": "EEG/MEG"
+},
+{
+"id": "10.1159/sfn/aeuag019.027",
+"title": "Aperiodic 1/f Noise Captures Stochastic Neural Dynamics in Epileptiform SEEG Recordings",
+"authors": [
+"Demitre Serletis",
+"Neha John",
+"Juan Carlos Bulacio",
+"William E. Bingaman",
+"Imad Najm",
+"Balu Krishnan"
+],
+"venue": "Stereotactic and Functional Neurosurgery",
+"date": "2026-12-16",
+"url": "https://doi.org/10.1159/sfn/aeuag019.027",
+"abstract": "Introduction Stereoelectroencephalography (sEEG) is the gold standard for localizing epileptogenic networks in patients with drug-resistant focal epilepsy. These nonlinear, non-stationary signals exhibit both aperiodic (scale-free) activities and periodic oscillations. Quantifying spectral properties in sEEG using traditional linear signal processing methods has inherent limitations. Nonlinear measures characterizing high-complexity properties, such as aperiodicity (1/f noise) which reflects stochastic neural dynamics, may better characterize the dynamical evolution of seizure activity. Methods We collected long-term multi-channel sEEG data recordings from 12 patients with drug-resistant temporal lobe epilepsy treated at Cleveland Clinic, who subsequently underwent surgical resection. All patients achieved a minimum 1-year of seizure freedom. One hundred seizure recordings were systematically annotated, and electrode contact sites were categorized into anatomical parcellations, by clinician experts. Power spectra of sEEG recordings were fit using the spectral parameterization (‘specparam’) algorithm. We estimated the aperiodic exponent (AE), which quantifies the spectral power decay rate, across interictal, preictal, ictal and postictal epochs. Results We observed statistically significant and distinct AE evolution patterns during peri-ictal transitions in mesial temporal lobe structures, when compared to the more lateral and extratemporal lobe regions. Notably, the AE was consistently higher at seizure onset within mesial temporal regions, capturing underlying differences in stochastic neural dynamics between mesial and lateral cortical networks, with relatively homogenous aperiodic interictal activity. Conclusions Our findings highlight the potential for aperiodic spectral features as physiologically meaningful biomarkers of scale-free and stochastic features inherent to seizure dynamics. Incorporating quantitative aperiodic metrics into sEEG evaluation workflows could enhance the identification of epileptogenic networks and help guide surgical decision-making strategies.",
+"preprint": false,
+"review": false,
+"modality": "EEG/MEG"
+},
+{
+"id": "10.1007/s10548-026-01262-y",
+"title": "Spectral Analysis and Scale-Free Activity of Topographical Microstates During NREM Sleep",
+"authors": [
+"Michael Fóti",
+"David Smith",
+"Rébecca Robillard",
+"Jean-Marc Lina"
+],
+"venue": "Brain Topography",
+"date": "2026-12-05",
+"url": "https://doi.org/10.1007/s10548-026-01262-y",
+"abstract": "Microstates are quasi-stable electroencephalography (EEG) topographies describing large-scale brain activity. They are increasingly used to study brain dynamics and characterize neuronal disorders. Current analyses are primarily done in the time domain, where the neuronal dynamics are coded as a sequence of a finite number of microstates. The spectral properties of microstates could also offer valuable insights into neural activity. However, spectral analysis should address the sporadic sampling of the microstate sequences, which makes standard Fourier-based approaches inadequate. Microstates are obtained using the global field power (GFP), defined as the standard deviation across the scalp and reflecting the global field strength. In this study, we computed the spectrum of the GFP time series associated with each microstate sequence during NREM sleep in 61 healthy adults. We used the Lomb-Scargle algorithm to calculate the spectral power of unevenly sampled microstate events. We observed and characterized a spectral decay that varies across sleep stages and age groups. We found that the GFP time series of microstate sequences exhibit scale-free dynamics, with the power spectrum following a 1/f like decay. The decay of the spectral slope was steeper during NREM3 compared to NREM2 sleep and in younger compared to older individuals. These results suggest more organized global brain dynamics as sleep deepens, especially in younger individuals.",
+"preprint": false,
+"review": false,
+"modality": "EEG/MEG"
+},
+{
+"id": "10.1016/j.seizure.2026.12.001",
+"title": "Heart rate variability after hyperventilation during routine EEG in pediatric epilepsy: an exploratory study",
+"authors": [
+"Yasir El-Sherif",
+"Ruoxi Lu",
+"Rubab Sohail"
+],
+"venue": "Seizure",
+"date": "2026-12-01",
+"url": "https://doi.org/10.1016/j.seizure.2026.12.001",
+"abstract": "To examine whether hyperventilation (HV) during routine EEG is associated with a difference in post-HV heart rate variability (HRV) between children with epilepsy and clinical controls, using the low-frequency/high-frequency (LF/HF) power ratio as the prespecified primary outcome. Retrospective two-site cohort (ages 6-18 years; 2022-2025). After exclusion for ECG artifact correction ≥5% or same-day stimulant use, 80 children were analyzed (46 with epilepsy; 34 controls referred for non-epileptic symptoms with normal EEG). HRV was derived from the EEG ECG channel in 3-minute pre-HV, HV and post-HV epochs and log10-transformed. The primary analysis was ANCOVA of post-HV LF/HF adjusted for pre-HV LF/HF and continuous heart-rate increase. A subgroup with heart-rate increase ≥5 bpm (n = 55) was a sensitivity analysis. No baseline HRV metric differed after Bonferroni correction (α=0.01). Adjusted post-HV LF/HF was higher in epilepsy than in controls (difference 0.17 log10 units, 95% CI 0.02 to 0.32; p = 0.03). Adjusted LF, HF, RMSSD and SDNN did not differ (p = 0.23 to 0.81). The sensitivity analysis gave a larger estimate (0.27, 95% CI 0.09 to 0.45; p = 0.004) but excluded 44% of controls and 22% of children with epilepsy. Post-HV LF/HF differed modestly between children with epilepsy and clinical controls. Because breathing, HV effort and medication effects could not be separated, this is an exploratory association in relative spectral distribution, not evidence of an autonomic mechanism or biomarker. These findings support prospective evaluation of hyperventilation during routine EEG as a practical autonomic challenge in pediatric epilepsy, with concurrent respiratory monitoring.",
+"preprint": false,
+"review": false,
+"modality": "EEG/MEG"
+},
+{
+"id": "10.1159/sfn/aeuag019.316",
+"title": "Respiration–Brain Phase Coupling in Salience Network Hubs During Paced Breathing: Intracranial EEG Evidence",
+"authors": [
+"Raj Agarbattiwala",
+"Daniel D. Cummins",
+"Jacqueline A. Overton",
+"Claudia Valenzuela",
+"Ignacio Sáez",
+"Fedor E. Panov",
+"Allison C. Waters"
+],
+"venue": "Stereotactic and Functional Neurosurgery",
+"date": "2026-12-16",
+"url": "https://doi.org/10.1159/sfn/aeuag019.316",
+"abstract": "Introduction Slow, breath-focused breathing is a core element of many meditation practices and is increasingly used as a noninvasive strategy to modulate autonomic and affective states. The anterior cingulate cortex (ACC) and anterior insula (AIns) are central hubs of the Salience Network, supporting interoceptive awareness, cognitive control, and autonomic regulation. However, how respiration dynamically couples to these regions at the intracranial electrophysiological level remains poorly understood. Methods We analyzed stereotactic EEG (sEEG) recordings from 15 epilepsy patients (7 male) undergoing clinical monitoring, with concurrent respiration and cardiac measures. Neural activity during “mind wandering” was compared with a paced-breathing task in which visual cues guided breathing to 8, 7, and 6 breaths/min in 2-min blocks. Respiration–brain phase coupling was quantified using the respiratory phase-locking value (rPLV). Inter-regional connectivity was assessed using the debiased weighted phase-lag index (dwPLI) and the amplitude envelope correlation (AEC), and autonomic state was indexed by heart-rate variability. Rate-dependent effects across paced blocks were tested using linear mixed-effects models, with planned contrasts comparing paced breathing to rest. Results Paced breathing significantly increased rPLV in the ACC (p = 0.048), indicating interoceptive salience circuitry engagement, while the anterior insula showed a non-significant increase (p = 0.389). Across-paced breathing blocks, ACC rPLV demonstrated a significant positive dependence on breathing rate (β = 0.0013 breath/min, 95% CI [0.00014, 0.00258], p = 0.03), such that further slowing from 8 to 6 breaths/min was associated with reduced respiration–brain phase locking. In contrast, anterior insula rPLV showed no significant rate-dependent modulation across paced blocks (p = 0.15). No significant rate-dependent effects were observed for dwPLI or AEC measures, nor were these metrics associated with autonomic indices. Conclusions Paced breathing selectively modulates respiration–brain coupling in the ACC, which shows both state- and rate-sensitive dynamics, whereas anterior insula coupling remains comparatively stable. These findings provide direct intracranial evidence for dissociable roles of Salience Network hubs during volitional breathing and highlight respiration–brain coupling as a potential biomarker for noninvasive neuromodulatory interventions.",
+"preprint": false,
+"review": false,
+"modality": "EEG/MEG"
+},
+{
+"id": "10.1002/advs.79228",
+"title": "Informational Architecture in the Aging Brain: Tracking ΦID-Derived Neural Synergy and Redundancy in 34 910 UK Biobank Participants",
+"authors": [
+"Xinran Wu",
+"Songjun Peng",
+"Yuanli Guo",
+"Zhengxu Lian",
+"Senyou Yang",
+"Zeyu Cheng",
+"Benjamin Becker",
+"Barbara J Sahakian",
+"Tifei Yuan",
+"Jianfeng Feng",
+"Trevor W Robbins",
+"Andrea I Luppi"
+],
+"venue": "Advanced science (Weinheim, Baden-Wurttemberg, Germany)",
+"date": "2026-12-20",
+"url": "https://doi.org/10.1002/advs.79228",
+"abstract": "Brain information processing exhibits substantial age-related changes. While traditional studies have primarily characterized brain organization using functional connectivity, which captures statistical dependencies but does not directly quantify information decomposition, we use Integrated Information Decomposition (ΦID) to quantify pairwise, time-lagged synergy and redundancy from regional BOLD signals. Using fMRI data from 34 910 UK Biobank participants, we characterize age-related changes in these ΦID-derived measures along the sensory-to-association hierarchy. Specifically, lower-order unimodal cortices exhibit decreased redundancy accompanied by increased synergy, whereas higher-order transmodal networks show accumulation of redundancy and synergy. Integrating multimodal biological and environmental data, we identify distinct biological and environmental correlates of these ΦID-derived measures. Unimodal redundancy showed associations with genomic variation implicated in neurodevelopmental processes and with environmental and lifestyle factors, whereas lower redundancy was associated with inflammation-related measures and poorer mental health in aging. Conversely, transmodal synergy showed associations with fluid intelligence, calcium channel-related genetic variation, and metabolic factors including hyperglycemia and diabetes, suggesting potential links between these ΦID-derived measures and biological processes related to cognition and metabolism. Together, these findings elucidate distinct age-related shifts in informational organization and their potential biological correlates, providing a framework for understanding how neural redundancy and synergy relate to brain aging and health.",
+"preprint": false,
+"review": false,
+"modality": "fMRI"
+},
+{
+"id": "10.1159/sfn/aeuag019.384",
+"title": "Longitudinal Network Desynchronization and Aperiodic Shifts During Chronic Responsive Neurostimulation Track Increased Inter-Episode Spacing",
+"authors": [
+"Arjit Misra",
+"Graham Huesmann",
+"Fadi Mikhail",
+"Aaron T. Anderson"
+],
+"venue": "Stereotactic and Functional Neurosurgery",
+"date": "2026-12-16",
+"url": "https://doi.org/10.1159/sfn/aeuag019.384",
+"abstract": "Introduction Responsive neurostimulation (RNS) is an established therapy for drug-resistant epilepsy, yet it remains mechanistically undercharacterized. An increasing body of evidence points towards network longitudinal network remodeling. Intracranial EEG (iEEG) recorded by implanted RNS devices offers a unique opportunity to study network dynamics over chronic periods. Methods We analyzed a publicly available RNS iEEG dataset comprising 8 patients with chronic epilepsy. Device-recorded episodes consisted of 90-second dual-channel iEEG segments centered on stimulation. Individual stimulation pulses were grouped into temporally contiguous stimulation clusters, which served as the unit of mechanistic analysis. For each cluster, contiguous pre- and post-stimulation windows were extracted. Spectral features (band-limited power, line-length proxies, and aperiodic exponent) and phase-based functional connectivity metrics (weighted phase-lag index, corrected imaginary phase-locking value, and phase-locking value) were computed across canonical frequency bands using time-resolved spectral connectivity methods. Cluster-level features were aggregated to the session (weekly) level. The primary outcome was inter-episode interval (ISI), defined as the time between consecutive device-recorded episodes within a session. Associations were assessed using rank-based correlations, descriptive multivariable modeling, and SHAP-based feature attribution. Results Median ISI increased across sessions, consistent with cumulative therapeutic exposure. Stimulation-locked reductions in low-frequency phase synchrony demonstrated the strongest monotonic associations with increased ISI, with delta-band connectivity changes showing the largest effects, followed by concordant but smaller theta-band effects. Changes in the aperiodic exponent were positively associated with ISl, suggesting reduced broadband excitability. While gamma-band connectivity exhibited weaker monotonic associations, gamma-band power and phase synchrony emerged as prominent contributors in multivariable and SHAP-based analyses. Across metrics, effect directions were consistent, reflecting progressive desynchronization of pathologic network coupling over time. Conclusions Chronic responsive neurostimulation is associated with progressive desynchronization of epileptic network activity and shifts in aperiodic dynamics that track increased device-recorded inter-episode spacing. These findings support a model in which…",
+"preprint": false,
+"review": false,
+"modality": "EEG/MEG"
+},
+{
+"id": "10.64898/2026.12.16.774499",
+"title": "Linking connectome structure to transient brain dynamics",
+"authors": [
+"Lluís Torres-Hugas",
+"Luiz Pessoa",
+"Àlex Arenas"
+],
+"venue": "bioRxiv",
+"date": "2026-12-17",
+"url": "https://doi.org/10.64898/2026.12.16.774499",
+"abstract": "Event-locked magnetoencephalography (MEG) transients provide time-resolved trajectories of how brain activity unfolds around movement onset. We ask whether the structural connectome describes these responses better than spatially defined networks when all networks use the same dynamical model. Here we use an operator-based graph-mode formulation in which edge fluxes relax over a finite timescale, yielding a graph telegrapher equation for fitting event-locked response trajectories. Fitting movement-onset-locked MEG trajectories from the Human Connectome Project motor task, we find that the structural connectome provides better in-sample fits than geometry-based graph controls between 2 and 13 Hz at 100 parcels. Supporting analyses link this advantage to the model's constraints on temporal evolution and suggest a contribution from overall network properties. The structural connectome thus better describes low-frequency movement-related trajectories, although finer parcellations can favour one of the geometric controls in some frequency bands.",
+"preprint": true,
+"review": false,
+"modality": "EEG/MEG"
+},
+{
+"id": "10.1038/s41598-026-84435-w",
+"title": "EEG microstate dynamics reveal trait-like differences in large-scale brain networks between ASMR responders and non-responders",
+"authors": [
+"Juan Diego Alliende",
+"Valeria Cortez-Berrios",
+"Ágata Toro-Labarca",
+"Felipe Rojas-Thomas",
+"Mario Villena-González"
+],
+"venue": "Scientific Reports",
+"date": "2026-12-20",
+"url": "https://doi.org/10.1038/s41598-026-84435-w",
+"abstract": "Autonomous Sensory Meridian Response (ASMR) is a sensory–affective phenomenon in which certain auditory and social stimuli reliably elicit pleasant somatosensory sensations, changes in arousal, and positive affect. Prior EEG and fMRI studies indicate that responders differ from non-responders in oscillatory activity and functional connectivity, yet it remains unclear whether these differences extend to the temporal dynamics of large-scale brain networks. We recorded 64-channel EEG from 45 adults (25 ASMR responders and 20 non-responders), during a task-based paradigm combining ASMR and control audio clips with different attentional and reporting instructions. Temporal parameters (coverage, mean duration, and occurrence) of four canonical microstate classes (A–D) were analyzed with generalized linear mixed-effects models including group, condition, and microstate as factors. Group × microstate interactions emerged for all three metrics, whereas no effect involving condition reached significance, consistent with stable, trait-like differences. Non-responders showed greater coverage and occurrence of microstate A, whereas responders exhibited greater coverage and longer duration of microstate D, although between-group topographic deviations in these classes warrant caution regarding canonical functional interpretations. These findings reveal a redistribution of temporal dominance across large-scale networks and indicate that the temporal organization of large-scale network dynamics differs as a function of self-reported ASMR sensitivity.",
+"preprint": false,
+"review": false,
+"modality": "EEG/MEG"
+},
+{
+"id": "10.1159/sfn/aeuag019.227",
+"title": "Thalamic Aperiodic Slope Dynamics and the Cortical Propagation of Focal-Onset Seizures: SEEG Study",
+"authors": [
+"Andrew Yang",
+"Elliot M. Nester",
+"Alexander Cheung",
+"Maya Jayaram",
+"Tejas Umesh",
+"Lekha Varisa",
+"Kris Rains",
+"Stephen T. Foldes"
+],
+"venue": "Stereotactic and Functional Neurosurgery",
+"date": "2026-12-16",
+"url": "https://doi.org/10.1159/sfn/aeuag019.227",
+"abstract": "Introduction Although the clinical benefit of thalamic neuromodulation suggests thalamic contributions to the epileptogenic process, the underlying mechanisms remain poorly understood. Mounting evidence suggests that interactions across the seizure onset zone (SOZ) and a broader network including cortices outside the SOZ is critical for seizure propagation. Given its extensive reciprocal connectivity throughout the cortex, the thalamus is well positioned to coordinate such brain-wide interactions. Methods Stereo-EEG was obtained from 16 patients with focal epilepsy (anterior nucleus N=14; pulvinar N=11). Cortical regions of interest included the SOZ, surrounding cortices (near-SOZ), and contralateral control regions. We characterized multiscale ictal dynamics - from intra-regional to network-level activity. Inter-regional interactions were quantified using a multivariate directed functional connectivity metric. Seizure sub-type analyses were stratified across subclinical and clinical seizures. Results Consistent ictal changes across subjects were observed in the aperiodic slope (a putative marker of excitation-inhibition balance) of thalamic activity, with a sustained decrease (steepening) beginning in early seizure. Seizures were also associated with the emergence of a thalamocortical network bound together by beta-band inter-regional interactions, with both forward outflow from the SOZ and feedback inflow to the SOZ increasing in parallel soon after onset. All seizure subtypes showed ictal activity in the SOZ with outflow to near-SOZ. In contrast, clinical seizures were distinguished from subclinical seizures by the presence of ictal activity in the near-SOZ with feedback to SOZ, concurrent with decreased thalamic slope. Mixed-effects modeling showed that seizures with more pronounced thalamic slope steepening uniquely reflected stronger reverse inflow from near-SOZ to SOZ, and further predicted longer ictal durations. Conclusions Our results suggest that aperiodic slope dynamics in thalamus track cortical network states linked to seizure propagation, with implications for further development of physiology-informed neuromodulation for epilepsy.",
+"preprint": false,
+"review": false,
+"modality": "EEG/MEG"
+},
+{
+"id": "10.1016/j.neuroimage.2026.122400",
+"title": "EEG microstate dynamics during immersive VR earthquake exposure: signatures of threat reactivity and recovery",
+"authors": [
+"Marius A Dragu",
+"Ciprian Făcăeru",
+"Magdalena Țurcanu",
+"Cosmina A Duțică",
+"Alexandru Bîcu",
+"Olguța Barizi",
+"Octavian F Mirică",
+"Alexandra Sofonea",
+"Gabriela Niculescu",
+"Miralena I Tomescu"
+],
+"venue": "NeuroImage",
+"date": "2026-12-14",
+"url": "https://doi.org/10.1016/j.neuroimage.2026.122400",
+"abstract": "Adapting to natural disasters requires rapid and flexible regulation of emotional and physiological responses, yet the large-scale brain dynamics supporting this process remain poorly understood. Using an immersive virtual reality (VR) earthquake simulation, we investigated real-time neural responses to acute environmental threat and, in exploratory analyses, their relation to resilience. Seventy-six participants were randomly assigned to a VR earthquake simulation (VR-ES, n = 38) or a control VR condition (VR-CTRL, n = 38). We recorded cortisol, emotional reactivity, and resting-state electroencephalography (EEG) before and after the VR experience, and continuous mobile EEG during the simulation. EEG microstate analysis was used to characterize large-scale brain dynamics associated with threat exposure and the post-exposure period. Exposure to the simulated disaster induced distinct alterations in cortisol, affective reactivity, and microstate dynamics, with changes in microstate E during VR-ES. Moreover, distinct patterns of post-exposure neural reorganization were observed in the resting state after VR-ES, with microstates C and E modulated in opposite directions relative to the control group. Exploratory moderation analyses identified resilience- and trauma-related patterns in the associations between microstate dynamics and emotional reactivity. Still, these were significant only before multiple-comparison correction and should be considered hypothesis-generating. These findings indicate that immersive simulated-disaster exposure is accompanied by rapid reorganization of large-scale brain states during exposure and in the immediate post-exposure period; whether these changes support emotional recovery remains to be established. This work highlights the value of ecologically valid VR paradigms combined with mobile neurophysiology for studying neural responses to environmental threat.",
+"preprint": false,
+"review": false,
+"modality": "EEG/MEG"
+},
+{
+"id": "10.1016/j.dcn.2026.101872",
+"title": "Irritability in toddlers relates to ERP mismatch negativity but not to data quality: Implications for early indicators of later psychopathology",
+"authors": [
+"Ananya Mittal",
+"Aldair Acosta-Juarez",
+"Serena K Mon",
+"Brittany L Manning",
+"Lauren S Wakschlag",
+"Elizabeth S Norton"
+],
+"venue": "Developmental cognitive neuroscience",
+"date": "2026-12-16",
+"url": "https://doi.org/10.1016/j.dcn.2026.101872",
+"abstract": "Early irritability is a transdiagnostic indicator of later mental health risk, yet its neural correlates remain poorly understood. Irritable behavior may also impact data quality for neural measures. This study examined whether toddler irritability related to (1) electroencephalography (EEG)/event-related potential (ERP) data quality and (2) sensitivity to auditory change, indexed by mismatch negativity (MMN) amplitude and variability. Toddlers (n = 107; 24-32 months) with varying levels of parent-reported irritability completed an ERP MMN paradigm. EEG/ERP data quality was quantified using percent interpolated channels, number of usable trials, and similarity between raw and cleaned data. Mean amplitudes and within-subject trial-level variability were computed in toddlers meeting additional data quality criteria (n = 86). First, irritability was not associated with any of the three data quality metrics. Second, more dysregulated irritability was associated with larger/more negative early MMN mean amplitude, but not with late MMN mean amplitude or trial-level variability in early and late windows. These data support the feasibility of neural studies in behaviorally reactive populations. Enhanced early MMN amplitude in more irritable toddlers may reflect heightened pre-attentive discrimination of auditory deviations, consistent with theoretical models of increased environmental sensitivity and differences in sensory prediction-error processing. Together, this study highlights both methodological and mechanistic implications for identifying early markers of psychopathology risk.",
+"preprint": false,
+"review": false,
+"modality": "EEG/MEG"
+},
+{
+"id": "10.3390/brainsci16121401",
+"title": "Combining EEG, EMG, and TMS to Probe Motor E/I Balance in Adults with History of Alcohol-Induced Blackout",
+"authors": [
+"Grace M. Elliott",
+"Donita L. Robinson",
+"Joseph B. Hopfinger"
+],
+"venue": "Brain Sciences",
+"date": "2026-12-17",
+"url": "https://doi.org/10.3390/brainsci16121401",
+"abstract": "Balancing neural excitation and inhibition is an essential function of the cortex, and pathological excitatory/inhibitory (E/I) imbalance has been implicated in addiction. Disturbances in net E/I balance can reflect a number of distinct underlying aberrations, and therefore indexing gross excitability exclusively is unlikely to be clinically informative. Here, we describe a unique integration of methods that can be used to assess both net E/I balance and specific aspects of cortical excitation and inhibition. This methodological design could be applied to addiction studies across diagnoses to determine appropriate targets for correcting pathological E/I imbalance. We describe here the methods by which we combine resting-state EEG with TMS-EEG and single-pulse TMS-EMG to investigate the relationship between alcohol-induced blackout history and cortical E/I balance in binge-drinking adults. Participants undergo resting-state EEG, single-pulse TMS-EEG, and TMS-EMG paradigms to measure cholinergic and GABAergic inhibition (short-latency afferent inhibition and cortical silent period). Resting-state EEG data are used to derive central aperiodic slope (an index of net E/I balance) and central alpha power (an index of synchronized cortico–thalamo–cortical motor inhibition). TMS-EEG data are used to quantify potentials reflecting GABA-mediated inhibition. This report provides a detailed description of our methods for this multimodal integration and assessment of cortical excitability, with representative data for quality checks of the measures described, to assist others interested in developing protocols for studying the role of E/I balance in addiction.",
+"preprint": false,
+"review": false,
+"modality": "EEG/MEG"
+},
+{
+"id": "10.3390/s26247906",
+"title": "The Influence of Immersion Level and Cognitive Demand on Brain Dynamics: An EEG Microstates Analysis",
+"authors": [
+"Stefania Coelli",
+"Martina Corda",
+"Marta Mondellini",
+"Anna Maria Bianchi",
+"Giovanna Rizzo",
+"Alfonso Mastropietro"
+],
+"venue": "Sensors",
+"date": "2026-12-14",
+"url": "https://doi.org/10.3390/s26247906",
+"abstract": "Cognitive resources are allocated based on task difficulty, duration and immersion level. The development of virtual reality (VR) technology, based on head-mounted displays (HMDs), has led to increased immersive user experiences, affecting mental load and effort, as measured by electroencephalography (EEG). However, brain dynamics under different difficulty and immersive levels have not been fully described. EEG recordings and microstate (MS) analysis were used in classical desktop (DSK) and HMD-based stimulation environments to explore the effects of cognitive demand and immersion level on brain dynamics and their relationship with attention domains. Twenty-seven healthy participants performed a two-level N-back task in both environments, while EEG signals were acquired. Brain dynamics were evaluated through MS-based dynamic parameters and power-based indices were computed to estimate attention and engagement. The increased task difficulty was associated with differences in EEG microstate dynamics, regardless of the immersion level. Specifically, the highest mental demand was associated with an increased presence of MS D, related to the task active network, suggesting its involvement in cognitive tasks. Our findings suggest that different N-back levels showed an influence on specific MS dynamic parameters, whereas immersion levels did not differently modulate these dynamics.",
+"preprint": false,
+"review": false,
+"modality": "EEG/MEG"
+},
+{
+"id": "10.1016/j.celrep.2026.118479",
+"title": "Aperiodic activity hints at the fate of memories",
+"authors": [
+"Azahara Oliva",
+"Yoshihito Saito"
+],
+"venue": "Cell Reports",
+"date": "2026-12-01",
+"url": "https://doi.org/10.1016/j.celrep.2026.118479",
+"abstract": "In their recent study, Büchel and colleagues investigate how sleep prioritizes memories, linking flatter aperiodic slopes during encoding to subsequent recall. 8 8. Büchel, P.K. ∙ Klingspohr, J. ∙ Kehl, M. ... Aperiodic Neural Activity During Encoding Tags Cortical Networks for Spindle-Mediated Memory Consolidation Cell Rep. 2026; 45 , 118376 Full Text Full Text (PDF) Scopus (0) PubMed Google Scholar Spatial overlap of this signature with fast spindle coupling to slow oscillations predicted better post-nap retention, suggesting a tagging mechanism.",
+"preprint": false,
+"review": false,
+"modality": ""
+},
+{
+"id": "10.3390/electronics15245846",
+"title": "Digital Twins of the Corticothalamic System in Children with Dyslexia: Simulation-Based Inference of Neurophysiological Parameters from Task EEG",
+"authors": [
+"Kais Khaldi",
+"Hamed Alshammari",
+"Inam Alanazi",
+"Aish Albladi",
+"Nabil Almashfi"
+],
+"venue": "Electronics",
+"date": "2026-12-12",
+"url": "https://doi.org/10.3390/electronics15245846",
+"abstract": "Electroencephalography (EEG) is the most accessible sensor of thalamocortical dynamics in children, but the scalp spectrum cannot be read directly in physiological terms. We built individual digital twins by fitting a corticothalamic neural field model, extended with explicit sensor terms for muscle activity and spectral tilt, to the task EEG spectra of 29 children with dyslexia and 25 typical readers recorded during three visual tasks. Posterior distributions of loop gains, dendritic rates and corticothalamic delay were obtained by simulation-based inference (SBI), comparing an amortised scheme with a truncated sequential scheme. On held-out simulations, both schemes were calibrated (90% coverage 87–95%) and more accurate than least-squares fitting, even with 20 bounded starts. On 159 real recordings, the sequential twins reproduced the spectra (median R2 = 0.95) and the alpha peak power (ρ = 0.77), but its frequency only to within about 1 Hz; their loop time was inversely related to the measured alpha frequency (ρ = −0.35), as theory predicts, whereas the amortised twins failed this check because of their globally trained neural adjustment. The muscle term tracked signal quality (ρ = −0.88 with temporal spectral flattening). The corticothalamic gain decreased during visuospatial working memory (FDR p = 0.004), but not significantly once individual posterior uncertainty was propagated. No physiological parameter differed between groups; the only group difference concerned the muscle term. Validation on simulations alone is insufficient for EEG digital twins.",
+"preprint": false,
+"review": false,
+"modality": "EEG/MEG"
+},
+{
+"id": "10.1038/s41598-026-75527-8",
+"title": "Chewing during working memory is associated with increased frontocentral theta and a flatter cortical aperiodic spectrum",
+"authors": [
+"Sebastian Espinoza",
+"Daniel Moraga-Espinoza",
+"Luis Monrreal-Ortega",
+"Wael El‐Deredy"
+],
+"venue": "Scientific Reports",
+"date": "2026-12-02",
+"url": "https://doi.org/10.1038/s41598-026-75527-8",
+"abstract": "Studying cortical oscillatory dynamics during naturalistic orofacial behavior has remained a significant challenge, as strong electromyographic (EMG) contamination of scalp EEG has largely precluded reliable neural measurements during active mastication, thereby restricting prior work to offline or pre- and post-design studies. As a result, most prior neuroimaging work has relied on offline or pre–post designs. Here, we combine high-density EEG with a validated artifact-attenuation pipeline to characterize how ongoing chewing interacts with cortical oscillatory dynamics during visuospatial working memory. Forty-six healthy adults participated (chewing group: n=31; control group: n=15) and performed a 2-back task under non-chewing and chewing conditions, with EEG and masseter EMG recorded simultaneously. To recover neural signals during active mastication, we implemented a preprocessing framework integrating artifact subspace reconstruction, EMG-informed pseudo-referencing, and independent component analysis. This approach preserved physiologically plausible spectral and topographical structure while effectively suppressing chewing-related artifacts. Behaviorally, reaction time and inverse efficiency improved from baseline within the chewing group. However, the differential change relative to the practice-control group was not significant (Group × Block: RT p = 0.054; IES p = 0.106), leaving the behavioural effect of chewing unresolved. Neurally, chewing increased frontal-medial theta (4–7 Hz) during the late maintenance window and flattened the aperiodic (1/f) component of the spectrum, both only in the chewing group; a theta-band peak was detectable above the aperiodic fit in 97% of participants. Phase–amplitude coupling analyses showed that the masticatory phase modulated theta-band EEG amplitude in real time. Although this coupling was broadband and largest in beta, the beta dominance had a diffuse, temporally distributed topography and no detectable corticomuscular coherence above noise, consistent with residual masseter EMG rather than a neural signature. Among the PAC effects, theta-band PAC had the strongest evidence for a cortical contribution, while the associated theta-power increase was spatially concentrated over frontal-medial electrodes—strengthening rather than diminishing under a reference-free surface Laplacian, surviving a surrogate that destroys waveform shape, condition-specific, and occurring in spectra with a detectable theta…",
+"preprint": false,
+"review": false,
+"modality": "EEG/MEG"
+},
+{
+"id": "10.31275/20263987",
+"title": "Beyond ASMR-tingling: A Scoping Narrative Review and Typology of Interoceptive Vibrations Across Various States",
+"authors": [
+"Rodrigo Montenegro"
+],
+"venue": "Journal of Scientific Exploration",
+"date": "2026-12-17",
+"url": "https://doi.org/10.31275/20263987",
+"abstract": "The Vibrational State (VS) comprises intense, internal, electric-like whole-body vibrations often reported around sleep and out-of-body experience onset, but remains conflatedwith Autonomous Sensory Meridian Response (ASMR). This scoping narrative review examined qualitative first-person descriptions from PubMed, PsycINFO, Google Scholar, the Bodleian Library, and Erowid, encompassing 98 sources. Across sleep, including transitional stages, meditation, and psychedelic experiences, the VS is consistently described as deep, interoceptive, high-intensity, non-kinetic vibrations with bidirectional cephalocaudal–caudocranial waves, sometimes consolidating into a stationary pulsation. ASMR is typically lighter, superficial, and mainly cephalocaudal. Cross-state regularity supports a distinct VS typology and motivates the development of validated scales and physiological studies (PSG/EEG/EMG) to differentiate VS from ASMR, tremor-like phenomena, and hallucinations.",
+"preprint": false,
+"review": true,
+"modality": ""
+},
+{
+"id": "10.1109/jbhi.2026.3762646",
+"title": "Class-Guided Generative Modeling of Brain Dynamics for Major Depressive Disorder Diagnosis from rs-fMRI",
+"authors": [
+"Qiqi Zhao",
+"Xiaowei Zhang",
+"Wenjie Yuan",
+"Zhaochen Wu",
+"Xuejuan Zhang",
+"Bin Hu"
+],
+"venue": "IEEE journal of biomedical and health informatics",
+"date": "2026-12-14",
+"url": "https://doi.org/10.1109/jbhi.2026.3762646",
+"abstract": "Major depressive disorder (MDD) is associated with altered temporal organization of large-scale brain activity, yet existing multi-dynamic generative models of resting-state functional magnetic resonance imaging (rs-fMRI) typically learn regional fluctuation and functional connectivity (FC) dynamics without explicit diagnostic regularization. We propose the Class-guided Multi-dynamics Generative network (CiMyGn), a dual-branch variational framework that models regional power and FC as distinct but coupled temporal processes. Regional power is defined as the model-implied conditional variance of standardized regional blood-oxygen-level-dependent fluctuations, while a class-guided recurrent prior regularizes the joint temporal evolution of the two branches. CiMyGn was evaluated on 1,089 participants from five REST-meta-MDD sites (581 MDD and 508 healthy controls). Under leave-one-site-out evaluation, CiMyGn achieved a mean ROC-AUC of 0.7056± 0.0381 and a mean accuracy of 0.6444± 0.0443. Dynamic analyses revealed localized differences in mode occupancy and additional differences in temporal organization. MDD showed a lower power-mode switching rate and a lower FC mode-sequence entropy rate, both significant after false discovery rate correction, together with mode-specific differences in mean lifetime and mean interval. These findings indicate that temporal characteristics provide diagnosis-associated information complementary to average mode occupancy and support coupled multi-dynamic modeling of rs-fMRI.",
+"preprint": false,
+"review": false,
+"modality": "fMRI"
+},
+{
+"id": "10.1038/s43856-026-01848-4",
+"title": "Simulating sustained post stimulation effects in disorders of consciousness using personalised whole brain modelling",
+"authors": [
+"Irene Acero-Pousa",
+"Yonatan Sanz Perl",
+"Jakub Vohryzek",
+"Elvira Garcia Guzman",
+"Anira Escrichs",
+"Iván Mindlin",
+"Jacobo Diego Sitt",
+"Morten L. Kringelbach",
+"Gustavo Deco"
+],
+"venue": "Communications Medicine",
+"date": "2026-12-18",
+"url": "https://doi.org/10.1038/s43856-026-01848-4",
+"abstract": "Advancements in the treatment of Disorders of Consciousness have seen significant progress with perturbative techniques and pharmacological therapies. Despite their potential, the underlying mechanisms of their variable efficacy remain poorly understood. To address this challenge, recent studies have utilised whole-brain modelling to simulate in silico perturbations. However, existing models focus exclusively on system behaviour during active stimulations, leaving unexplored how the brain dynamics evolve in post-perturbation states. Here, we introduce Inception , a personalised approach to in silico perturbation modelling. We use whole-brain models to simulate local perturbations and the sustained post-perturbation effects of the proposed intervention. We applied Inception to functional magnetic resonance imaging data from 13 healthy controls, 11 patients in a minimally conscious state, and 10 patients in an unresponsive wakefulness state. Here we show that Inception simulates a dynamical shift of patient brain models toward a healthier state, generating post-perturbation brain activity that more closely resembles healthy brain activity. Exploratory analyses suggest that subject-specific transition profiles derived from the model capture meaningful differences between patient groups. We also identify associations between simulated transition profiles and neuroreceptor maps, revealing hypothesis-generating neurochemical patterns that may be relevant for future studies of functional network restoration in disorders of consciousness. Inception provides a personalised computational framework for modelling sustained post-perturbation brain states. These results support its potential use for studying mechanisms of brain-state transitions and for generating hypotheses about future personalised interventions in disorders of consciousness.",
+"preprint": false,
+"review": false,
+"modality": ""
+},
+{
+"id": "10.64898/2026.12.14.26370410",
+"title": "Aperiodic neural activity predicts the effect of dopaminergic medication on Parkinson’s disease symptom laterality",
+"authors": [
+"Lorenzo Gaetano Amato",
+"Marianna Angiolelli",
+"Enrica Gallo",
+"Mario De Luca",
+"Gabriele Casagrande",
+"Matteo Demuru",
+"Damien Depannemaecker",
+"Emahnuel Troisi Lopez",
+"Alberto Mazzoni",
+"Pierpaolo Sorrentino"
+],
+"venue": "medRxiv",
+"date": "2026-12-15",
+"url": "https://doi.org/10.64898/2026.12.14.26370410",
+"abstract": "Motor-symptom laterality is a defining clinical feature of Parkinsons disease, yet its neurophysiological basis and its reconfiguration by dopaminergic treatment remain poorly characterized. Here we quantify intra- and interhemispheric imbalances in the aperiodic components of resting-state MEG recordings, acquired from 20 patients with Parkinsons disease under both ON and OFF dopaminergic medication. The directional propagation bias of aperiodic neural activity was measured as the asymmetric component of Avalanche Transition Matrices (ATMs). We show that intrahemispheric ATM propagation asymmetry across subcortical and cortical connections correlates with contralateral symptom intensity ({rho} = 0.75, p < 0.0001), while interhemispheric asymmetry correlates with symptom laterality (i.e., right-left symptom imbalance: {rho} = 0.62, p < 0.0001). Moreover, medication-induced changes in ATM asymmetry between left occipital and right frontal regions predicted how medication impacted symptom laterality with 88% accuracy. These results demonstrate that ATM asymmetry encodes individual-level predictive information about symptom lateralization and dopaminergic treatment response.",
+"preprint": true,
+"review": false,
+"modality": ""
+},
+{
+"id": "10.3389/fpsyt.2026.2019102",
+"title": "Hallucinogen persisting perception disorder following datura stramonium exposure in an adolescent: a case report",
+"authors": [
+"Gintė Gaižauskaitė"
+],
+"venue": "Frontiers in Psychiatry",
+"date": "2026-12-18",
+"url": "https://doi.org/10.3389/fpsyt.2026.2019102",
+"abstract": "Background Hallucinogen Persisting Perception Disorder (HPPD) is characterised by the recurrence of distressing perceptual disturbances following hallucinogen exposure, occurring in the absence of ongoing substance use. While most commonly associated with serotonergic hallucinogens such as lysergic acid diethylamide and psilocybin, cases in adolescents and following non-classical hallucinogens remain rarely described. Case presentation We report the case of a 15-year-old male who developed persistent visual perceptual disturbances following a single self-reported ingestion of Datura stramonium. Approximately 1–2 months after acute anticholinergic intoxication characterised by mydriasis, disorientation, and behavioural dysregulation, the patient began experiencing daily visual snow, trailing phenomena (palinopsia), halos around objects, and episodic size and distance distortions. Symptoms were associated with significant distress, insomnia, functional decline, and suicidal ideation. Insight was preserved. Neurological examination, electroencephalography, and brain imaging were unremarkable. Differential diagnoses including primary psychotic disorder, migraine, epilepsy, and structural neurological pathology were considered and excluded. Following multidisciplinary evaluation, a diagnosis of HPPD was established. Mood and suicidality improved with discontinuation of sertraline and titration of olanzapine; visual disturbances gradually resolved over subsequent months, with sustained remission at 10-month follow-up. Conclusions This case highlights the potential vulnerability of adolescents to persistent perceptual disturbances following minimal exposure to atypical hallucinogenic substances. It underscores the importance of systematic inquiry regarding substance use and careful differentiation of HPPD from primary psychotic and trauma-related disorders in youth presenting with visual perceptual abnormalities.",
+"preprint": false,
+"review": false,
+"modality": ""
+},
+{
+"id": "10.1016/j.dcn.2026.101861",
+"title": "Altered resting state excitation-inhibition balance differentiates children and adolescents with ADHD from controls and persists despite methylphenidate",
+"authors": [
+"Alannah B. Kelly",
+"Clodagh Earley",
+"Tom Farnan",
+"Declan M. Quinn",
+"Caoimhe Kenna",
+"Conor Nolan",
+"Sarah Sexton",
+"Matthew Shipsey",
+"Barbara Cawley",
+"Jane McGrath",
+"Robert Whelan"
+],
+"venue": "Developmental Cognitive Neuroscience",
+"date": "2026-12-01",
+"url": "https://doi.org/10.1016/j.dcn.2026.101861",
+"abstract": "The aperiodic components (exponent and offset) of the electroencephalography (EEG) power spectrum have been identified as promising neurophysiological markers of neural network dynamics. Aperiodic components have been proposed to reflect alterations in cortical excitation-inhibition (E/I) balance in attention-deficit/hyperactivity disorder (ADHD). Published findings comparing ADHD versus controls have been inconsistent, which may partly reflect variability in exposure to stimulant medication across study samples: prior stimulant medication exposure may have long-term effects on E/I balance. Therefore, longitudinal studies examining aperiodic components in ADHD before and after medication exposure are important. This study examined eyes-open and eyes-closed resting-state EEG in fifty-five 10-17-year-olds: 29 typically developing controls and 26 medication-naïve individuals with ADHD. ADHD participants were recently diagnosed by a clinician and scheduled to begin treatment with methylphenidate. Resting-state EEG data were obtained at baseline and at follow-up session (after treatment initiation for ADHD group; 20 mg methylphenidate). Analyses controlled for age, gender and IQ. Aperiodic components were extracted to examine group differences and changes following stimulant treatment. Participants with ADHD had significantly smaller exponents and offsets than controls. These findings are consistent with increased cortical excitation in children and adolescents with ADHD, and support theories of disrupted excitatory-inhibitory balance. Notably, treatment with methylphenidate had no significant effect on either component in the ADHD group. The absence of treatment-related changes suggests that resting-state aperiodic components may capture neurophysiological differences associated with ADHD but are less sensitive to stimulant treatment effects. While these findings support the utility of aperiodic components for investigating ADHD neurophysiology, they do not support their use as stand-alone clinical markers of ADHD.",
+"preprint": false,
+"review": false,
+"modality": "EEG/MEG"
+},
+{
+"id": "10.48550/arxiv.2612.15354",
+"title": "Reliability and stability of EEG features commonly used to predict neurodevelopmental outcomes",
+"authors": [
+"Roman Kessler",
+"Michael A Skeide"
+],
+"venue": "ArXiv",
+"date": "2026-12-09",
+"url": "https://doi.org/10.48550/arxiv.2612.15354",
+"abstract": "Features obtained from electroencephalography (EEG) need to be reliable within participants and to discriminate between participants to qualify as clinically relevant predictors of neurodevelopmental outcomes. Little is currently known about how reliability differs between commonly used experimental paradigms, such as visual evoked potentials, auditory oddball tasks, or face perception tasks. Moreover, it is unknown whether amplitude-related features obtained from classical event-related potentials (ERPs) are outperformed in terms of reliability by features derived from resting-state recordings, including power spectra, microstate analyses, or canonical time-series characteristics (catch22). To close these research gaps, we analyzed EEG data sets of over one thousand participants from the Healthy Brain and Child Development (HBCD) cohort, with a focus on the first year of life. Specifically, we scrutinized split-half reliability, long-term stability, and discriminability of the different electrophysiological markers. Our results suggest that simple power-spectral features derived from a resting-state experiment outperformed classical ERPs and microstate features in terms of reliability, long-term stability, and discriminability, followed by catch22-derived features. However, long-term stability was low across features, indicating that stable electrophysiological traits have not yet formed in early life or are not identifiable in such short experimental sessions. Lastly, features closely related to data quality were among the most reliable features. Our work advocates for a reliability-based feature selection approach, offering a decision framework for selecting EEG measures to predict later typical and clinical outcomes.",
+"preprint": true,
+"review": false,
+"modality": "EEG/MEG"
+},
+{
+"id": "10.1371/journal.pone.0338584",
+"title": "Resting-state electroencephalography microstates in antipsychotic-naïve individuals across the psychosis spectrum",
+"authors": [
+"Tina Dam Kristensen",
+"Fabian M. Mager",
+"Edwin van Dellen",
+"Livia Dominicus",
+"Mette Ødegaard Nielsen",
+"Kirsten Borup Bojesen",
+"Cecilie Koldbæk Lemvigh",
+"Mikkel E. Sørensen",
+"Dorte Nordholm",
+"Birgitte Fagerlund",
+"Merete Nordentoft",
+"Louise Birkedal Glenthøj"
+],
+"venue": "PLoS ONE",
+"date": "2026-12-02",
+"url": "https://doi.org/10.1371/journal.pone.0338584",
+"abstract": "Aberrant of resting-state electroencephalography (rsEEG) microstate features have been reported across the psychosis spectrum, yet their longitudinal course and clinical relevance remain incompletely understood. Particularly longitudinal investigations spanning the psychosis continuum are scarce, limiting knowledge of treatment effects and illness progression to microstates alterations over time. We included 47 antipsychotic-naïve, first-episode patients with psychosis (FEP), 32 individuals at ultra-high risk for psychosis (UHR), and 94 matched healthy controls (HC). All participants underwent rsEEG at baseline, while FEP patients and HC were reassessed after six weeks and two years. During follow-up FEP-patients received antipsychotic treatment. We investigated group differences at baseline on microstate features: Duration, Occurrence, and Coverage, as well as longitudinal within group and between group effects. Additionally, we explored group differences and group effects over time on Sample Entropy. Finally, explorative post-hoc analyses examined associations between microstate parameters, symptom severiry, and antipsychotic medication exposure. No significant differences in microstate parameters or Sample Entropy were observed between HC, UHR, and FEP groups at baseline. The main longitudinal linear mixed models including HC and FEP at the 3 timepoints revealed no significant main effects of Group or Group × Visit interactions across microstate parameters. However, nominally significant coefficients were observed for the interaction between FEP status and the 2-year follow-up for Occurrence (β = 0.094, p = 0.049, PFDR = 0.073), and Coverage (β = 0.008, p = 0.038, PFDR = 0.073), but not for Duration (β = 0.050, p = 0.954, PFDR = 0.954). Exploratory post hoc analyses suggested changes in microstate C between baseline and the 2-year follow-up for FEP, in Occurrence (unadjusted p = 0.047, t = -2.04), Duration (unadjusted p = 0.011, t = -2.72), and Coverage (unadjusted p = 0.007, t = -2.86) and a nominally significant group difference between HC and FEP at the 2-year follow-up for Coverage of microstate C (unadjusted p = 0.039). No other effects of time or group were observed. At baseline, Occurrence of Microstate D was negatively correlated with general symptom level (β = -0.016, unadjusted p = 0.002), but not at any follow-up. Antipsychotic medication exposure was not associated with changes in microstate parameters at six weeks, except for a nominal…",
+"preprint": false,
+"review": false,
+"modality": "EEG/MEG"
+},
+{
+"id": "10.3389/fragi.2026.1878469",
+"title": "Estimating brain ageing in healthy populations: the role of EEG-based approaches",
+"authors": [
+"Anel Tormanova",
+"Aigul Nurmanbetova",
+"Altyngul T. Kamzanova",
+"Gerald Matthews",
+"Almira Kustubayeva"
+],
+"venue": "Frontiers in Aging",
+"date": "2026-12-18",
+"url": "https://doi.org/10.3389/fragi.2026.1878469",
+"abstract": "This structured narrative review synthesizes evidence on electroencephalography-based approaches to the assessment of brain ageing in healthy populations. It examines normative age-related electroencephalography (EEG) changes, prediction of chronological age from EEG-derived features, model validation, and the potential clinical relevance of brain-age estimates. Resting-state EEG findings most consistently indicate a decline in peak alpha frequency with advancing age, together with changes in alpha power and reactivity. Evidence concerning delta and theta activity, functional connectivity, aperiodic parameters, entropy, complexity, and microstate dynamics is more heterogeneous and depends on sample characteristics, recording conditions, preprocessing, feature definitions, and analytical methods. Event-related potentials provide complementary information on age-related changes in attention, novelty processing, semantic integration, and executive control, although they have rarely been incorporated into existing brain-age models. Current approaches include models based on engineered EEG features and end-to-end deep-learning methods applied to raw or minimally processed signals. Selected studies report mean absolute errors of approximately 5–7 years, but cross-study comparisons are limited by differences in cohorts, protocols, validation strategies, and age-bias correction. Overall, EEG is a feasible and scalable modality for characterizing neurophysiological ageing, but it is not yet a validated biomarker for individual clinical classification. Further progress requires external and subject-independent validation, correction of regression-to-the-mean bias, diverse normative cohorts, longitudinal designs, and integration with cognitive, clinical, imaging, and genetic data.",
+"preprint": false,
+"review": false,
+"modality": "EEG/MEG"
+},
+{
+"id": "10.1007/s00406-026-02441-5",
+"title": "Shared and distinct EEG microstate patterns and functional connectivity in major depressive disorder, bipolar disorder, and schizophrenia",
+"authors": [
+"Hyeon-Ho Hwang",
+"Kang-Min Choi",
+"Chaeyeon Yang",
+"Seunghu Kim",
+"Sungkean Kim",
+"Seung-Hwan Lee"
+],
+"venue": "European archives of psychiatry and clinical neuroscience",
+"date": "2026-12-15",
+"url": "https://doi.org/10.1007/s00406-026-02441-5",
+"abstract": "Major depressive disorder (MDD), bipolar disorder (BD), and schizophrenia (SZ) share neurobiological features yet differ clinically. Direct comparative resting-state electroencephalography (EEG) studies are scarce; microstate-based functional connectivity across these disorders is largely unexamined; and most prior work has used the conventional four-class model. This study characterized shared and distinct microstate patterns and microstate-based functional connectivity across these disorders. Resting-state EEG from 185 participants (40 healthy controls [HCs], 43 MDD, 41 BD, 61 SZ) was analyzed cross-sectionally. A parsimony-constrained multi-criterion procedure selected a five-class solution recovering canonical Microstates A-E. Temporal parameters were tested with education-adjusted permutation-based general linear models, and Benjamini-Hochberg false discovery rate (BH-FDR) adjustment was applied across parameters and post hoc comparisons; phase lag index (PLI)-derived connectivity in the theta, alpha, and beta bands was tested with the network-based statistic under a hierarchical permutation framework controlling the family-wise error rate (FWER). Relative to HCs, all patient groups showed prolonged mean durations of Microstates D and E and reduced occurrence rates of Microstates A and B (Hedges' g = 0.54-0.90), with no significant patient-patient contrasts; time coverage differences, however, were less consistent across patient groups. Differences in PLI-derived connectivity were significant only in the beta band and were localized to Microstates A and C, with values higher in MDD than in HCs, BD, and SZ (Hedges' g = 0.67-0.92). The sole edge surviving FWER correction was the F5-FC5 connection within the beta-band Microstate A component (Hedges' g = 0.72-1.01). In exploratory BD analyses, higher Hamilton Depression Rating Scale scores correlated with longer Microstate E mean duration and higher F5-FC5 connectivity, though neither survived BH-FDR adjustment. These findings delineate a shared, transdiagnostic temporal microstate alteration and an MDD-associated, state-dependent beta-band connectivity profile, warranting prospective evaluation.",
+"preprint": false,
+"review": false,
+"modality": "EEG/MEG"
+},
+{
+"id": "10.1037/de",
+"title": "The development of electroencephalography microstates from infancy into middle childhood and their associations with behavior",
+"authors": [
+"Caroline Malory Kelsey",
+"Dashiell D. Sacks",
+"Asja Abron",
+"Pauline Vartany",
+"Kaitlin Mulligan",
+"Michelle Bosquet Enlow",
+"Charles A. Nelson"
+],
+"venue": "Developmental Psychology",
+"date": "2026-12-01",
+"url": "https://doi.org/10.1037/de",
+"abstract": "Microstates reflect rapid changes in neural activity with specific scalp topographies. Microstates have been colloquially referred to as the \"atoms of thought\" and temporal properties of microstates are thought to be associated with mental health and cognition. However, little work has characterized the longitudinal developmental changes and associations with behavior across the infancy and middle childhood period. In this study, we examined developmental changes of microstates from infancy through age 7 years (N = 383 with at least one time point of usable electroencephalography data, 52.2% male, 78.0% white) in a sample of typically developing children. Further, we examined associations of microstates with child temperament and psychopathology symptoms. Results provide evidence for complex age by sex by microstate number interactions for each of the microstate temporal features (occurrence, duration, coverage, and global explained variance). Moreover, individual differences in microstates were of relevance to temperament traits. Overall, results point to microstates being an informative marker of brain development. (PsycInfo Database Record (c) 2026 APA, all rights reserved).",
+"preprint": false,
+"review": false,
+"modality": "EEG/MEG"
+},
+{
+"id": "10.3389/fnsys.2026.2017700",
+"title": "Prefrontal transfer entropy tracks preservation of positive affect during sleep deprivation",
+"authors": [
+"William T Creel",
+"Richard E Hartman"
+],
+"venue": "Frontiers in systems neuroscience",
+"date": "2026-12-02",
+"url": "https://doi.org/10.3389/fnsys.2026.2017700",
+"abstract": "Sleep deprivation disrupts emotional functioning, yet individuals vary in their affective vulnerability to sleep loss. The present study examined whether resting-state prefrontal transfer entropy (TE), a measure of complex directed information flow, is associated with affective resilience under sleep deprivation. Publicly available EEG data from 33 healthy young adults were analyzed across normal sleep and total sleep deprivation conditions. Eyes-closed resting-state EEG was examined from prefrontal electrodes Fp1, Fp2, and Fpz. Symbolic TE was computed among prefrontal channels and averaged to derive mean pairwise TE. Conventional spectral power metrics were also calculated. Linear mixed-effects models tested whether within-person variation in positive affect was associated with within-person variation in prefrontal TE and spectral power across conditions. Condition-related change in positive affect was significantly associated with change in mean pairwise TE (r = 0.415, p = 0.016), such that greater preservation of positive affect under sleep deprivation corresponded with greater increases in prefrontal TE. Within-person positive affect was significantly associated with prefrontal TE (β = 0.224, p = 0.011), whereas between-person mean positive affect was not significant. In contrast, within-person positive affect was not significantly associated with total power or relative delta, theta, alpha, or beta power. Resting-state prefrontal TE was associated with state-level preservation of positive affect under sleep deprivation, suggesting that complex prefrontal information flow may index affective resilience under sleep loss. These findings support further investigation of EEG-based complex information flow metrics as neurophysiological markers of affective resilience in sleep-deprived and operationally relevant settings, including shift work and military operations.",
+"preprint": false,
+"review": false,
+"modality": "EEG/MEG"
+},
+{
+"id": "10.1159/sfn/aeuag019.278",
+"title": "Thermodynamic Collapse of Maladaptive Psychiatric Attractor States: An Energy Landscape Framework for Network-Driven Psychiatric Neurosurgery",
+"authors": [
+"Shivi Kumar",
+"Deirdre Richardson",
+"Alyssa Davis"
+],
+"venue": "Stereotactic and Functional Neurosurgery",
+"date": "2026-12-16",
+"url": "https://doi.org/10.1159/sfn/aeuag019.278",
+"abstract": "Introduction Psychiatric disorders such as treatment-resistant depression (TRD), obsessive–compulsive disorder (OCD), and refractory affective dysregulation are increasingly understood as disorders of pathological network persistence, in which neural systems become trapped in high-stability maladaptive states. Despite advances in psychiatric neurosurgery—including deep brain stimulation (DBS), ablative procedures, and lesion-based interventions—clinical outcomes remain heterogeneous, suggesting that focal circuit modulation often fails to overcome deeper network-level stability mechanisms. Emerging evidence from systems neuroscience and statistical physics suggests that brain states can be modeled as energy landscapes composed of multiple attractor basins, where disease states represent abnormally deep, self-reinforcing minima. However, current neurosurgical targeting paradigms lack a quantitative framework to identify which interventions meaningfully reshape these landscapes rather than transiently perturbing surface-level activity. This study introduces a thermodynamically grounded, network-level framework for psychiatric neurosurgery that reframes treatment resistance as an energy barrier problem and identifies Synthetic Psychiatric Collapse Points (SPCPs)—combinatorial intervention targets that destabilize pathological attractors and restore adaptive state flexibility. Methods Large-scale functional and effective connectivity data from publicly available psychiatric neuroimaging cohorts (including depression and OCD datasets) were used to reconstruct whole-brain network models encompassing limbic, prefrontal, thalamic, and striatal regions implicated in affective and compulsive pathology. Neural population dynamics were modeled using coupled stochastic differential equations, enabling representation of brain states as trajectories across a high-dimensional energy landscape. Free energy, entropy, and transition probability metrics were computed to characterize attractor depth, basin width, and barrier height associated with pathological states. To simulate neurosurgical intervention, targeted perturbations were introduced as controlled changes in network coupling strength, excitatory–inhibitory balance, and neuromodulatory gain at candidate nodes. Importantly, both single-node and multi-node (synthetic) perturbations were evaluated to assess whether combined interventions could reduce global energy barriers more effectively than focal modulation alone.…",
+"preprint": false,
+"review": false,
+"modality": ""
+},
+{
+"id": "10.48550/arxiv.2612.31634",
+"title": "edgeofpy: a Python toolbox for measuring the distance to criticality in brain dynamics",
+"authors": [
+"Jordan O’Byrne",
+"Karim Jerbi"
+],
+"venue": "arXiv",
+"date": "2026-12-18",
+"url": "https://doi.org/10.48550/arxiv.2612.31634",
+"abstract": "The hypothesis that the brain operates near a critical point, poised between order and disorder, has motivated many ways of measuring how close neural activity lies to such a transition. These measures come from separate traditions (neuronal avalanches, the edge of chaos, the edge of synchrony, covariance-based stability and maximum-entropy models), and each has its own software, conventions and pitfalls, which makes results hard to compare and easy to misread. Here we present edgeofpy, an open-source Python package that implements these measures with a common interface. We validate each family on models with known transitions and show where the measures locate them. We then examine the reliability of a widely used avalanche measure, the deviation from criticality coefficient (DCC), and show that it is biased upward when few avalanches are available and depends on the range over which exponents are fitted. In Neuropixels recordings of spontaneous activity in mouse cortex, population avalanches defined by a threshold on the population spike count followed power laws over two to four decades, with exponents close to the scaling relation (DCC 0.11-0.18). The conventional definition, based on the mean inter-spike interval, gave distributions consistent with independent spiking. In EEG recorded during propofol sedation, measures from different families changed in different directions. On sensor data, avalanche sizes were limited by the number of channels and durations were not scale-free. These results illustrate both what the measures can show and the checks needed to interpret them. edgeofpy is available on PyPI under the Apache-2.0 license, with documentation and examples that reproduce the validation figures.",
+"preprint": true,
+"review": false,
+"modality": ""
+},
+{
+"id": "10.1080/00140139.2026.2767603",
+"title": "Towards understanding the neural dynamics of motion predictability and motion sickness: EEG microstates before and during passive motion",
+"authors": [
+"Yuqian Wang",
+"Yue Wei",
+"Richard H Y So",
+"Ruike Lin"
+],
+"venue": "Ergonomics",
+"date": "2026-12-15",
+"url": "https://doi.org/10.1080/00140139.2026.2767603",
+"abstract": "While motion predictability alleviates autonomous vehicle motion sickness, the underlying neurological mechanisms remain unclear. This study manipulated motion predictability using random and fixed-duration auditory cues. Through collecting EEG signals from 10 participants in a remote-controlled wheelchair, we explored predictability effects. Microstate analysis revealed distinct patterns during waiting and moving. While waiting, the variable-delay condition showed increased microstate C (associated with the default mode) and decreased microstate D (attention networks) with the fixed-delay condition. This pattern is consistent with differences in preparatory attentional states. During movement, unpredictable conditions increased microstates A and B (putatively reflecting primary sensory processing) while decreasing microstates B' and C (sensory integration and conflict resolution). This study identified EEG microstates as candidate correlational neural signatures of motion predictability.",
+"preprint": false,
+"review": false,
+"modality": "EEG/MEG"
+},
+{
+"id": "10.1088/1741-2552/aecba9",
+"title": "Age-related EEG modulation by visual and haptic feedback during interactive hand rehabilitation: a comparison of younger and older adults",
+"authors": [
+"Wanting Wang",
+"Baoguo Xu",
+"Yueshan Hu",
+"Wenbin Zhang",
+"Xixi Wu",
+"Xiao Lu",
+"Ying Shen",
+"Bosheng He",
+"Huijun Li",
+"Aiguo Song"
+],
+"venue": "Journal of neural engineering",
+"date": "2026-12-18",
+"url": "https://doi.org/10.1088/1741-2552/aecba9",
+"abstract": "Objective . Visual and haptic feedback (HF) play essential roles in hand motor control, but age-related electroencephalography (EEG) responses to these feedback modalities remain unclear. This study aimed to characterize age-related EEG modulation by visual feedback (VF) and HF during an interactive hand rehabilitation task. Approach . Forty healthy participants, including 20 younger and 20 older adults, performed a grasp-and-place task under four conditions: no feedback, VF, HF, and visuo-HF, while EEG was recorded. EEG data were transformed using current source density (CSD) and analyzed in the alpha and beta bands. Regional log-power was used to assess oscillatory activity in prefrontal, sensorimotor, and parieto-occipital cortices, and generalized partial directed coherence was used to estimate effective connectivity among these regions. Main results . Sensory feedback modulated regional CSD log-power and effective connectivity in both age groups. Younger adults mainly showed alpha-band power reductions across several regions, together with frequency- and condition-specific connectivity changes in bilateral sensorimotor and parieto-occipital-to-sensorimotor pathways. Older adults showed a more selective pattern involving specific interhemispheric pathways, with higher prefrontal and sensorimotor beta-band power than younger adults under VF and HF. Visual × haptic interaction effects in selected regions and pathways also differed between age groups, indicating distinct responses to feedback combinations. Significance . These findings show that VF and HF modulate EEG activity across frequency bands, cortical regions, and directed pathways, with response patterns that differ between younger and older adults during the task. This provides neurophysiological evidence for age-related differences in sensory feedback processing and may inform feedback optimization in hand rehabilitation.",
+"preprint": false,
+"review": false,
+"modality": "EEG/MEG"
+},
+{
+"id": "10.1111/head.70243",
+"title": "Altered resting‐state EEG microstate dynamics in menstrually‐related and non‐menstrual migraine without aura",
+"authors": [
+"Yusha Liu",
+"Weinan Na",
+"Rongfei Wang",
+"Desheng Li",
+"Changping Yan",
+"XiaoShan Wang",
+"Shengyuan Yu"
+],
+"venue": "Headache: The Journal of Head and Face Pain",
+"date": "2026-12-03",
+"url": "https://doi.org/10.1111/head.70243",
+"abstract": "BACKGROUND: Migraine is a brain network disorder, and resting-state electroencephalography (EEG) provides a powerful tool for capturing dynamic brain network organization. Among women with migraine without aura, clinically recognized menstrual subtypes include pure menstrual migraine, menstrually-related migraine (MRM), and non-menstrual migraine (NMM). OBJECTIVE: This study compared resting-state EEG microstate characteristics between MRM and NMM to identify electrophysiological features and explore clinical factors. METHODS: In this case-control study, female patients with migraine without aura were consecutively recruited from the Department of Neurology, the First Medical Center of the Chinese People's Liberation Army (PLA) General Hospital between November 1, 2023, and February 10, 2025. A total of 131 patients (MRM = 58, NMM = 73) and 53 healthy controls were included. RESULTS: EEG microstate analysis revealed significant alterations in microstates B, C, and D in migraine without aura, with MRM showing lower microstate C duration, coverage, and occurrence than NMM (all false discovery rate-corrected, p < 0.001) and higher microstate D duration (p = 0.014), coverage (p = 0.002), and occurrence (p = 0.039). Random forest classification distinguished MRM from NMM with an area under the curve of 0.82 (95% confidence interval [CI], 0.75 to 0.89), an accuracy of 0.78 (95% CI, 0.70 to 0.85), and an F1 score of 0.74 (95% CI, 0.65 to 0.82). Greater insomnia severity was associated with a lower occurrence of microstate A (β = -0.03; 95% CI, -0.05 to -0.002). CONCLUSIONS: These findings highlight functional brain differences between MRM and NMM, with MRM showing more pronounced alterations in large-scale brain network dynamics, consistent with greater network instability. However, current results suggest that MRM and NMM do not constitute distinct subtypes based solely on microstate alterations.",
+"preprint": false,
+"review": false,
+"modality": "EEG/MEG"
+},
+{
+"id": "10.64898/2026.12.14.26370456",
+"title": "The shape of relief: cluster-free EEG microstates, unlike band power, follow the analgesic course of neuromodulation within single patients",
+"authors": [
+"Daria F. Kleeva",
+"Yulia Kochenkova",
+"Anastasia Afonina",
+"Gurgen A. Soghoyan",
+"Olga Grigoreva",
+"Nikita Kozulin",
+"Artur Biktimirov"
+],
+"venue": "medRxiv",
+"date": "2026-12-15",
+"url": "https://doi.org/10.64898/2026.12.14.26370456",
+"abstract": "Tracking slowly evolving brain states within a single electroencephalographic (EEG) recording is essential for objective monitoring in clinical neuroscience and neuromodulation. Over prolonged sessions, vigilance and impedance changes produce gradual drift, whereas electrical stimulation can shift global oscillatory amplitude without clinical benefit. EEG microstates remove global amplitude by normalising scalp potential maps, yet classical discrete clustering forces smooth spatial transitions into rigid class boundaries. Which components of microstate representations genuinely outperform band power and spatial covariance on the same recordings, and under which confounds, has remained unclear. Here we show that a cluster-free second-moment matrix of narrow-band, unit-norm peak topographies, combined with first-difference noise whitening, separates gradual cortical reorganisation from session drift and non-analgesic stimulation gain within single patients. Across multi-source simulations, an independent sustained thermal-pain dataset ( n = 12 ), and clinical neurostimulation sessions for phantom limb pain ( n = 6 ), this representation tracks analgesic transitions where band power, spatial covariance, and classical microstates fail or mistake stimulation sensation for relief. Off-diagonal topographical rotations drive this advantage without fixing a cluster count, recovering smooth dipolar sources and a shared midline beta-band signature of analgesia that transfers untrained across patients. These findings indicate that slowly evolving internal states unfold as continuous rotations within a low-dimensional scalp-potential subspace rather than uniform power shifts or jumps between discrete microstate classes. Calibrated solely on resting state anchors without decoder training, this framework provides a practical foundation for single-patient stimulator programming, adaptive closed-loop neuromodulation, and longitudinal monitoring of slow brain-state transitions.",
+"preprint": true,
+"review": false,
+"modality": "EEG/MEG"
+},
+{
+"id": "10.1177/03601293261510748",
+"title": "Immediate Effects of EX-UE11 (Shixuan) Blood-Letting Therapy on Cortical Dynamics in Disorders of Consciousness: A Nonlinear EEG Study",
+"authors": [
+"Tingting Zhao",
+"Sheng Qü",
+"Fanshuo Zeng"
+],
+"venue": "Acupuncture & Electro-Therapeutics Research",
+"date": "2026-12-14",
+"url": "https://doi.org/10.1177/03601293261510748",
+"abstract": "Objective This study investigated the immediate neuromodulatory effects of EX-UE 11 (Shixuan) blood-letting therapy on cortical electrophysiological dynamics in patients with disorders of consciousness (DOC). Methods Resting-state electroencephalography (EEG) was recorded from 31 DOC patients before and immediately after EX-UE 11 blood-letting stimulation. Nonlinear dynamic indices, including approximate entropy (ApEn) and cross-approximate entropy (C-ApEn), were employed to quantify local signal complexity and interregional functional connectivity. Results Following stimulation, patients in a minimally conscious state (MCS) exhibited significant increases in ApEn across prefrontal pole, frontal, parietal, and occipital regions (p < .05), indicating enhanced cortical signal complexity. No significant ApEn changes were observed in patients with vegetative state/unresponsive wakefulness syndrome. Both groups showed numerical increases in C-ApEn across multiple connections, but these changes reached statistical significance only in the MCS group (p < .05). Conclusion EX-UE 11 blood-letting therapy induces immediate and state-dependent modulation of cortical electrophysiological activity in DOC patients. The more pronounced nonlinear EEG responses observed in MCS patients suggest a preserved capacity for acute cortical activation, suggesting its potential as a possible peripheral neuromodulatory intervention.",
+"preprint": false,
+"review": false,
+"modality": "EEG/MEG"
+},
+{
+"id": "10.1016/j.psychres.2026.117680",
+"title": "Knowledge and attitudes toward psychedelic-assisted psychotherapy among French patients with psychiatric and substance use disorders",
+"authors": [
+"Aurore Bezo",
+"Amine Miloudi",
+"Baptiste Fauvel",
+"Ewen Kervadec",
+"Ammar Amirouche",
+"Lana Strika-Bruneau",
+"Amine Benyamina",
+"Bruno Romeo"
+],
+"venue": "Psychiatry research",
+"date": "2026-12-16",
+"url": "https://doi.org/10.1016/j.psychres.2026.117680",
+"abstract": "Background Over the past 20 years, clinical trials have shown promising results for psychedelic- assisted therapy (PAT) across various indications, notably in psychiatry and addiction medicine. However, very few studies have explored the perceptions of patients with mental disorders, even though they are the primary stakeholders in their own care. The aim of this study was to describe representations and levels of knowledge regarding the therapeutic use of psychedelics among patients with psychiatric and/or substance use disorders. Methods Patients with psychiatric and/or substance use disorders were included in this cross-sectional study between November 2024 and August 2025. Participants completed a questionnaire assessing sociodemographic characteristics, representations, and knowledge of PAT. Psychiatric disorders including substance use disorders were recorded by the psychiatrist in charge of each patient. Results A total of 201 participants were included. We found that 44% had no knowledge of the therapeutic use of psychedelics, and 51% did not consider PAT to be potentially useful for mental illness. In addition, 59% believed PAT could worsen psychiatric disorders, while 45.5% feared an exacerbation of substance use disorders. Perceptions were significantly influenced by lifetime psychedelic use, particularly when negative experiences were reported. Conclusion Our findings highlight that these patients have limited knowledge and generally negative representations of PAT, shaped in part by past psychedelic experiences. This study underscores the need to improve communication and education about PAT, not only to disseminate recent scientific results but also to raise awareness of the risks associated with using psychedelics without appropriate set and setting.",
+"preprint": false,
+"review": false,
+"modality": ""
+},
+{
+"id": "10.1093/brain/awag454",
+"title": "Habenular functional connectivity plasticity during abstinence in substance use disorders",
+"authors": [
+"Xinwen Wen",
+"Dongcheng Wang",
+"Zhe Du",
+"Qinghua Kang",
+"Qing Song",
+"Suping Cai",
+"Dahua Yu",
+"Wenhan Yang",
+"Jun Liu",
+"Kai Yuan"
+],
+"venue": "Brain",
+"date": "2026-12-18",
+"url": "https://doi.org/10.1093/brain/awag454",
+"abstract": "The habenula (Hb) is a key forebrain-midbrain hub involved in aversion and relapse vulnerability, yet its role in prolonged abstinence from substance use disorders remains poorly understood. We examined alterations and abstinence-related changes in habenular resting-state functional connectivity (RSFC) in methamphetamine use disorder (MUD) and heroin use disorder (HUD), and explored their associations with clinical symptoms and ventral tegmental area (VTA) glutamatergic metabolite levels. Resting-state functional MRI was acquired in a cross-sectional MUD sample (n=96), a longitudinal MUD cohort (n=45) scanned at baseline and after 8 months of abstinence, a longitudinal HUD cohort (n=36) assessed at the same interval, and healthy controls (n=37). Seed-based RSFC analyses were performed using a bilateral habenula seed. Clinical assessments included craving in MUD and HUD. In a subset of participants, proton magnetic resonance spectroscopy was used to quantify glutamatergic metabolite level in the ventral tegmental area. Across MUD and HUD, convergent abnormalities in habenular RSFC with striatal and thalamic regions were observed. Additional disorder-related patterns involved prefrontal-cingulate systems in MUD and midbrain-limbic circuits in HUD. Following abstinence, several habenular RSFC showed changes toward control level, although persistent abnormalities remained in specific pathways. Habenular RSFC was associated with craving severity across disorders, and RSFC changes tracked craving changes. Mediation analyses suggested that baseline craving may be more closely associated with Hb-nucleus accumbens connectivity, whereas craving changes during abstinence may be more consistently linked to changes in Hb-caudate RSFC. Exploratory analyses further suggested associations among ventral tegmental area glutamatergic metabolite level, craving severity and Hb-dorsolateral prefrontal RSFC. Habenular RSFC exhibits abstinence-related changes over time and shows potential relevance to craving in both MUD and HUD. These findings support the habenular network as a candidate circuit for future mechanistic and intervention targets in addiction.",
+"preprint": false,
+"review": false,
+"modality": "fMRI"
+}
+]
+}

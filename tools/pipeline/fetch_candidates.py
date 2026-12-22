@@ -44,6 +44,9 @@ def exclusions():
     if os.path.exists(sl):
         for m in re.finditer(r"10\.\d{4,9}/[^\s)\]>\"'<,;]+", open(sl, encoding="utf-8").read()):
             dois.add(norm_doi(m.group(0)))
+    for s in feed_swipes():   # skipped in the feed: never offer it again
+        if s["verdict"] == "skip":
+            dois.add(norm_doi(s["id"])); titles.add(norm_title(s["title"]))
     return dois, titles
 
 CORE_TYPES = {"paper", "preprint", "review"}
@@ -68,9 +71,19 @@ def published_version_of(title, arch_titles):
     return None
 
 # ---------------- preferences ----------------
+SKIP_WEIGHT = 0.4   # a feed "skip" may only mean "not now", so it counts less than an explicit NOT INTERESTED
+def feed_swipes():
+    """Current keep/skip swipes from the site's paper feed (feed/swipes.json, written by feed_marks.py)."""
+    p = os.path.join(NEWS, "feed", "swipes.json")
+    return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else []
+
 def preferences():
+    """-> liked [(text, weight)], disliked [(text, weight)]"""
     p = os.path.join(NEWS, "preferences.md")
     liked, disliked = [], []
+    for s in feed_swipes():
+        t = f'{s["title"]}. {s.get("abstract", "")[:1000]}'
+        liked.append((t, 1.0)) if s["verdict"] == "keep" else disliked.append((t, SKIP_WEIGHT))
     if not os.path.exists(p):
         return liked, disliked
     sec = None
@@ -82,7 +95,7 @@ def preferences():
         if m and sec:
             sig, rest = m.group(1).upper(), m.group(2).replace("|", " ")
             if "NOT INTERESTED" in sig or sec == "disliked":
-                disliked.append(rest)
+                disliked.append((rest, 1.0))
             else:
                 w = 0.4 if sig.strip().startswith("READ") else 1.0
                 if "UN-STAR" in sig or "RESTORED" in sig:
@@ -406,7 +419,7 @@ def main():
     tf = Tfidf([archive_text(x) for x in arch] + cand_text)
     arch_v = [tf.vec(archive_text(x)) for x in arch]
     liked_v = [(tf.vec(t), w) for t, w in liked]
-    dis_v = [tf.vec(t) for t in disliked]
+    dis_v = [(tf.vec(t), w) for t, w in disliked]
     sc = cfg["scoring"]
     btop_rank = {}
     if btop:
@@ -427,7 +440,7 @@ def main():
         v = tf.vec(text)
         sim = max((Tfidf.cos(v, av) for av in arch_v), default=0.0)
         lik = max((Tfidf.cos(v, lv) * w for lv, w in liked_v), default=0.0)
-        dis = max((Tfidf.cos(v, dv) for dv in dis_v), default=0.0)
+        dis = max((Tfidf.cos(v, dv) * w for dv, w in dis_v), default=0.0)
         rb = 0.0
         rk = btop_rank.get(r.get("doi") or "")
         if rk:

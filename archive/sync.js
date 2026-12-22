@@ -1,12 +1,12 @@
 /* Neurodynamics Digest · cross-device sync of browser marks via the GitHub contents API.
-   Syncs localStorage keys ndd-archive, ndd-shortlist, ndd-search-sent to user-state.json on the
+   Syncs localStorage keys ndd-archive, ndd-shortlist, ndd-search-sent, ndd-feed to user-state.json on the
    repo's `user-state` branch (own branch: no Pages rebuilds, no clashes with the Sunday push to main).
    Token: fine-grained PAT (only this repo, Contents read/write), kept in THIS browser's localStorage
    (ndd-sync-token) only. Merge: every leaf (e.g. star -> id) carries a timestamp; newest wins per leaf,
    deletions are tombstones, so two devices never wipe each other's marks. No key = local only, as before. */
 (function(){
 const REPO="Pattricksk/neurodynamics-digest",BRANCH="user-state",PATH="user-state.json";
-const KEYS=["ndd-archive","ndd-shortlist","ndd-search-sent"],TK="ndd-sync-token",MK="ndd-sync-meta",SEP="\t",DEBOUNCE=4000;
+const KEYS=["ndd-archive","ndd-shortlist","ndd-search-sent","ndd-feed"],TK="ndd-sync-token",MK="ndd-sync-meta",SEP="\t",DEBOUNCE=4000;
 const API=(()=>{try{return localStorage.getItem("ndd-sync-api")||"https://api.github.com"}catch(e){return"https://api.github.com"}})();
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 const J=s=>{try{return JSON.parse(s)}catch(e){return null}};
@@ -93,7 +93,7 @@ const NEWTOKEN="https://github.com/settings/personal-access-tokens/new?name=Dige
 function fill(){const t=tok(),b=dlg.querySelector(".bx");
  b.innerHTML=`<h2>⇅ Sync my marks across devices</h2>
  <p class="m">Repo: <a href="https://github.com/${REPO}/blob/${BRANCH}/${PATH}" target="_blank" rel="noopener">${REPO}</a> · branch <b>${BRANCH}</b> · file ${PATH}<br>Status: <b>${LABEL[status]||status}</b>${detail?" · "+detail:""} · last synced ${ago(meta.synced)}</p>
- <p style="font-size:13px;color:#c9d0d6">Stars, To read / Read, Not interested, More-like-this counts, shortlist stars and "Sent to Mochi" marks are saved to that file so every device sees the same marks and they are backed up. Your key stays in <b>this browser only</b>; it is never written to the repo or a link. The repo is public, so the marked paper ids are visible to anyone who looks.</p>
+ <p style="font-size:13px;color:#c9d0d6">Stars, To read / Read, Not interested, More-like-this counts, shortlist stars, paper-feed swipes and "Sent to Mochi" marks are saved to that file so every device sees the same marks and they are backed up. Your key stays in <b>this browser only</b>; it is never written to the repo or a link. The repo is public, so the marked paper ids are visible to anyone who looks.</p>
  ${t?`<p class="ok">✓ Connected on this device (key …${t.slice(-4)}).</p><button class="pri" data-a="now">Sync now</button><button data-a="test">Test key</button><button data-a="off">Disconnect this device</button>`:
  `<b>Connect this device</b> (once per browser / device)
  <ol><li>On GitHub, open <a href="${NEWTOKEN}" target="_blank" rel="noopener">this pre-filled new-token page</a> (or: profile picture › <b>Settings</b> › <b>Developer settings</b> › <b>Personal access tokens</b> › <b>Fine-grained tokens</b> › <b>Generate new token</b>).</li>

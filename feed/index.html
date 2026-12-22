@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Paper feed · Neurodynamics Digest</title>
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#151d28" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Paper feed">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+:root{--bg:#fff;--tx:#0b0f14;--mut:#526580;--line:#dce2ea;--soft:#f1f3f5;--blue:#0a6fe0;--onblue:#fff;--keep:#d61f5f;--keepbg:#d61f5f;--skipbg:#5b6b7f;--toast:#0b0f14;--toasttx:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#151d28;--tx:#f1f3f5;--mut:#a5b2c5;--line:#2c3a4e;--soft:#1e2936;--blue:#4ca2ff;--onblue:#0b1420;--keep:#ff6f9f;--keepbg:#c2205a;--skipbg:#44546a;--toast:#f1f3f5;--toasttx:#0b0f14;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--blue);text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:6px}
+svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#col{max-width:600px;margin:0 auto;min-height:100vh;min-height:100dvh;padding-bottom:calc(76px + env(safe-area-inset-bottom));overflow-x:clip}
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.top{display:flex;align-items:center;justify-content:center;height:48px}.top h1{font-size:17px;font-weight:700;margin:0}
+.tabs{display:flex}.tabs button{flex:1;min-height:44px;color:var(--mut);font-weight:600;position:relative}
+.tabs button[aria-selected=true]{color:var(--tx)}.tabs button[aria-selected=true]::after{content:"";position:absolute;left:50%;bottom:0;width:56px;margin-left:-28px;height:3px;border-radius:2px;background:var(--blue)}
+.wk{padding:10px 16px;color:var(--mut);font-size:13px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
+.wrap{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:var(--bg)}
+.under{position:absolute;inset:0;display:flex;align-items:center;gap:8px;padding:0 24px;color:#fff;font-weight:700;visibility:hidden}
+.under.k{background:var(--keepbg);justify-content:flex-start}.under.s{background:var(--skipbg);justify-content:flex-end}
+.post{position:relative;display:flex;gap:10px;padding:12px 16px 4px;background:var(--bg);touch-action:pan-y}
+.av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px}
+.bd{flex:1;min-width:0}
+.by{display:flex;gap:4px;white-space:nowrap;color:var(--mut)}.by b{color:var(--tx);font-weight:600;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}.by .h{overflow:hidden;text-overflow:ellipsis;flex:0 100 auto;min-width:0}.by time{flex:none}
+.post h2{font-size:16px;line-height:1.35;font-weight:600;margin:2px 0 4px;overflow-wrap:anywhere}.post h2 a{color:inherit}
+.ab{margin:0;overflow-wrap:anywhere}.ab.c{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}
+.more{color:var(--blue);min-height:32px}
+.tg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}.tg span{background:var(--soft);color:var(--mut);border-radius:6px;padding:2px 7px;font-size:12px;font-weight:500}
+.ln{display:flex;align-items:center;gap:6px;margin-top:8px;border:1px solid var(--line);border-radius:10px;padding:9px 12px;color:var(--mut);font-size:13px}.ln span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ln svg{width:14px;height:14px;flex:none}
+.ac{display:flex;justify-content:space-between;margin:2px 0 0 -8px;max-width:360px;color:var(--mut)}.ac button{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 8px;font-size:14px}
+.ac .on{color:var(--keep)}.ac .on svg{fill:currentColor}
+@media (hover:hover){.ac button:hover{color:var(--tx)}.ac .kp:hover{color:var(--keep)}.ln:hover{background:var(--soft)}}
+#sync{padding:12px 16px;border-bottom:1px solid var(--line);background:var(--soft);font-size:14px}#sync p{margin:0 0 8px}#sync[hidden]{display:none}
+.pill{display:inline-flex;align-items:center;min-height:36px;padding:0 16px;border-radius:999px;background:var(--blue);color:var(--onblue);font-weight:600;margin-right:8px}.pill[hidden]{display:none}.pill.q{background:none;color:var(--tx);border:1px solid var(--line)}
+.empty{padding:56px 32px;text-align:center;color:var(--mut)}.empty b{display:block;color:var(--tx);font-size:18px;margin-bottom:6px}
+nav{position:fixed;z-index:10;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav>div{max-width:600px;margin:0 auto;display:flex}nav a,nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:54px;color:var(--mut);font-size:11px}nav svg{width:23px;height:23px}nav [aria-current]{color:var(--tx)}
+#toast{position:fixed;z-index:20;left:50%;bottom:calc(68px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;visibility:hidden;transition:opacity .15s,transform .15s;background:var(--toast);color:var(--toasttx);border-radius:12px;padding:4px 6px 4px 16px;display:flex;align-items:center;gap:8px;white-space:nowrap}#toast.v{opacity:1;visibility:visible;transform:translate(-50%,0)}#toast button{font-weight:700;min-height:40px;padding:0 10px}#toast button[hidden]{display:none}
+#ndd-sync{display:none!important}
+@media (min-width:601px){#col{border:solid var(--line);border-width:0 1px}}
+@media (min-width:900px){nav{top:0;right:auto;left:calc(50% - 300px - 170px);width:150px;border:0;padding-top:16px}nav>div{flex-direction:column}nav a,nav button{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;font-size:16px;height:48px;padding:0 10px}#col{padding-bottom:40px}#toast{bottom:24px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><script src="../archive/sync.js"></script></head>
+<body><div id="col">
+<header><div class="top"><h1>Paper feed</h1></div>
+<div class="tabs" role="tablist"><button role="tab" data-tab="new">New</button><button role="tab" data-tab="keep">Kept</button><button role="tab" data-tab="skip">Skipped</button></div></header>
+<div id="sync" hidden><p id="synctx"></p><button class="pill" id="conn">Connect sync</button><button class="pill q" id="copy">Copy swipes</button></div>
+<main id="list" aria-live="off"><div class="empty">Loading papers…</div></main></div>
+<nav><div><a href="./" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Feed</a><a href="../"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/></svg>Digest</a><a href="../archive/"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Archive</a><button id="navsync"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/></svg><span id="syncst">Sync</span></button></div></nav>
+<div id="toast" role="status"><span></span><button hidden>Undo</button></div>
+<script>
+const KEY="ndd-feed",RECENT=4,$=id=>document.getElementById(id);
+const esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const read=()=>{let s;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}s=s||{};s.swipe=s.swipe||{};return s};
+let st=read(),tab="new",weeks=[],posts=[],older=[],failed=false; // st.swipe[id] = "keep" | "skip"
+const byId=id=>posts.find(p=>p.id===id);
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){toast("This browser is blocking storage, so swipes won't be saved")}}
+const IC={heart:'<svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4.3 4.3 0 0 1 8-2 4.3 4.3 0 0 1 8 2c0 6-8 11-8 11z"/></svg>',x:'<svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>',share:'<svg viewBox="0 0 24 24"><path d="M12 15V4m-4 4 4-4 4 4M5 13v6h14v-6"/></svg>',back:'<svg viewBox="0 0 24 24"><path d="M9 7 4 12l5 5M4 12h11a5 5 0 0 1 0 10"/></svg>',globe:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg>'};
+const AV=["#0b6bcb","#8a3ffc","#a8326e","#117a65","#a34e00","#3d5a80","#6a5acd","#b03a2e"];
+const hue=s=>{let h=0;for(const c of s)h=(h*31+c.codePointAt(0))>>>0;return AV[h%AV.length]};
+const last=n=>String(n).trim().split(/\s+/).pop()||"?";
+const who=a=>!a.length?"Authors not listed":a.length===1?a[0]:a.length===2?last(a[0])+" & "+last(a[1]):a[0]+" et al.";
+const inits=n=>{const w=String(n||"?").trim().split(/\s+/);return((w[0]||"")[0]+(w.length>1?w[w.length-1][0]:"")).toUpperCase()};
+const day=(d,y)=>{const t=new Date(d+"T12:00:00");return isNaN(t)?"":t.toLocaleDateString("en-GB",y?{day:"numeric",month:"short",year:"numeric"}:{day:"numeric",month:"short"})};
+const link=p=>/^https?:\/\//.test(p.url||"")?p.url:"";
+function postHTML(p){const v=st.swipe[p.id],a=p.authors||[],u=link(p);
+ const tags=[p.preprint&&"Preprint",p.review&&"Review",p.modality].filter(Boolean);
+ return `<div class="wrap" data-id="${esc(p.id)}"><div class="under k">${IC.heart}Keep</div><div class="under s">Skip${IC.x}</div><article class="post"><div class="av" aria-hidden="true" style="background:${hue(a[0]||p.title)}">${esc(inits(a[0]))}</div><div class="bd">
+<div class="by"><b title="${esc(a.join(", "))}">${esc(who(a))}</b><span class="h">${esc(p.venue)}</span><time datetime="${esc(p.date)}">· ${esc(day(p.date))}</time></div>
+<h2>${esc(p.title)}</h2><p class="ab c">${esc(p.abstract)}</p><button class="more" data-do="more">Show more</button>
+${tags.length?`<div class="tg">${tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:""}
+${u?`<a class="ln" href="${esc(u)}" target="_blank" rel="noopener">${IC.globe}<span>${esc(u.replace(/^https?:\/\//,""))}</span></a>`:""}
+<div class="ac">${v?`<button data-do="undo">${IC.back}Back to New</button>${v==="keep"?`<button data-do="skip">${IC.x}Skip</button>`:`<button class="kp" data-do="keep">${IC.heart}Keep</button>`}`:`<button data-do="skip">${IC.x}Skip</button><button class="kp" data-do="keep">${IC.heart}Keep</button>`}<button data-do="share" aria-label="Share">${IC.share}</button></div></div></article></div>`}
+const left=w=>w.posts.filter(p=>!st.swipe[p.id]).length;
+function render(){
+ document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===tab));
+ let h="";
+ for(const w of weeks){const list=w.posts.filter(p=>tab==="new"?!st.swipe[p.id]:st.swipe[p.id]===tab);
+  if(list.length)h+=`<div class="wk" data-wk="${esc(w.end)}"><span>${esc(day(w.start))} to ${esc(day(w.end,1))}</span><span class="n">${count(w,list.length)}</span></div>`+list.map(postHTML).join("")}
+ $("list").innerHTML=h||(failed?'<div class="empty"><b>Couldn\'t load the papers</b>Check your connection and reload.</div>':tab==="new"?'<div class="empty"><b>You\'re all caught up</b>New papers arrive on Sunday evening with the digest.</div>':tab==="keep"?'<div class="empty"><b>Nothing kept yet</b>Swipe a paper right, or tap Keep.</div>':'<div class="empty"><b>Nothing skipped yet</b>Swipe a paper left, or tap Skip.</div>');
+ document.querySelectorAll(".ab.c").forEach(clampBtn);paintSync()}
+const count=(w,n)=>tab==="new"?`${n} of ${w.posts.length} left`:`${n}`;
+const clampBtn=e=>{if(e.scrollHeight<=e.clientHeight+2)e.nextElementSibling.hidden=true};
+function decide(id,v,el){const before=st.swipe[id];if(v)st.swipe[id]=v;else delete st.swipe[id];save();
+ const done=()=>{const w=weeks.find(w=>w.posts.some(p=>p.id===id));
+  if(!el.isConnected)return;el.remove();const hd=document.querySelector(`[data-wk="${w.end}"]`),n=w.posts.filter(p=>tab==="new"?!st.swipe[p.id]:st.swipe[p.id]===tab).length;
+  if(hd){if(n)hd.querySelector(".n").textContent=count(w,n);else hd.remove()}
+  if(!document.querySelector(".wrap"))render()};
+ el.style.height=el.offsetHeight+"px";el.style.pointerEvents="none";el.offsetHeight;el.style.transition="height .18s ease,opacity .18s";el.style.height="0";el.style.opacity="0";setTimeout(done,190);
+ paintSync();toast(v==="keep"?"Kept":v==="skip"?"Skipped":"Back in New",()=>{if(before)st.swipe[id]=before;else delete st.swipe[id];save();const y=scrollY;render();scrollTo(0,y)})}
+let tt;function toast(m,undo){const t=$("toast"),b=t.querySelector("button");t.querySelector("span").textContent=m;b.hidden=!undo;b.onclick=()=>{t.classList.remove("v");undo&&undo()};t.style.paddingRight=undo?"":"16px";t.style.minHeight="48px";t.classList.add("v");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("v"),undo?5000:3000)}
+async function copy(t,m){try{await navigator.clipboard.writeText(t);toast(m)}catch(e){prompt("Copy this:",t)}}
+$("list").addEventListener("click",e=>{const b=e.target.closest("[data-do]");if(!b)return;const el=b.closest(".wrap"),id=el.dataset.id,d=b.dataset.do,p=byId(id);
+ if(d==="more"){const a=b.previousElementSibling;const c=a.classList.toggle("c");b.textContent=c?"Show more":"Show less"}
+ else if(d==="share"){const u=link(p);if(navigator.share)navigator.share({title:p.title,url:u}).catch(()=>{});else copy(p.title+"\n"+u,"Link copied")}
+ else decide(id,d==="undo"?null:d,el)});
+document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",async()=>{tab=b.dataset.tab;render();scrollTo(0,0);if(tab!=="new")await loadOlder()}));
+// ---- swipe: horizontal drags only; vertical scrolling stays native (touch-action: pan-y) ----
+let g=null;const L=$("list");
+L.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"||!e.isPrimary)return;const el=e.target.closest(".wrap");if(!el)return;g={el,post:el.querySelector(".post"),x:e.clientX,y:e.clientY,t:e.timeStamp,dx:0,on:false,id:e.pointerId}});
+L.addEventListener("pointermove",e=>{if(!g||e.pointerId!==g.id)return;const dx=e.clientX-g.x,dy=e.clientY-g.y;
+ if(!g.on){if(Math.abs(dx)<10||Math.abs(dx)<Math.abs(dy)*1.3)return;g.on=true;g.x=e.clientX;try{L.setPointerCapture(g.id)}catch(_){}g.post.style.transition="none";return}
+ g.dx=dx;g.post.style.transform=`translateX(${dx}px)`;g.el.querySelector(".k").style.visibility=dx>0?"visible":"hidden";g.el.querySelector(".s").style.visibility=dx<0?"visible":"hidden";
+ const far=Math.abs(dx)>g.el.offsetWidth*.28;g.el.querySelectorAll(".under").forEach(u=>u.style.opacity=far?1:.6)});
+function end(e,cancel){if(!g||e.pointerId!==g.id)return;const s=g;g=null;if(!s.on)return;swallow=Date.now()+350;
+ const fast=Math.abs(s.dx)>50&&Math.abs(s.dx)/Math.max(1,e.timeStamp-s.t)>.5,ok=!cancel&&(Math.abs(s.dx)>s.el.offsetWidth*.28||fast),v=s.dx>0?"keep":"skip";
+ s.post.style.transition="transform .16s ease-out";
+ if(ok&&st.swipe[s.el.dataset.id]!==v){s.post.style.transform=`translateX(${s.dx>0?110:-110}%)`;setTimeout(()=>decide(s.el.dataset.id,v,s.el),140)}
+ else{s.post.style.transform="";setTimeout(()=>s.el.querySelectorAll(".under").forEach(u=>u.style.visibility="hidden"),160)}}
+let swallow=0;L.addEventListener("pointerup",e=>end(e));L.addEventListener("pointercancel",e=>end(e,true));
+L.addEventListener("click",e=>{if(Date.now()<swallow){e.preventDefault();e.stopPropagation()}},true);
+// ---- getting swipes to the Sunday run ----
+const SY={nokey:"Sync off",pending:"Saving",syncing:"Saving",synced:"Synced",offline:"Offline",error:"Sync error"};
+function paintSync(){const s=window.NDDSync?NDDSync.status():"nokey",n=Object.keys(st.swipe).length;$("syncst").textContent=SY[s]||"Sync";
+ const show=(s==="nokey"||s==="error");$("sync").hidden=!show;$("copy").hidden=!n;$("conn").textContent=s==="error"?"Fix sync":"Connect sync";
+ $("synctx").textContent=s==="error"?"Sync has stopped working, so new swipes are only saved on this device.":"Swipes are only saved on this device for now. Connect sync so they can shape Sunday's digest, or copy them into the project chat."}
+setInterval(paintSync,1500);
+$("conn").onclick=$("navsync").onclick=()=>window.NDDSync&&NDDSync.open();
+$("copy").onclick=()=>copy("Digest feed swipes\n"+Object.entries(st.swipe).map(([id,v])=>v.toUpperCase()+" "+id).join("\n"),"Copied. Paste it into the project chat");
+window.NDDSync&&NDDSync.on(KEY,()=>{st=read();render()});
+addEventListener("storage",e=>{if(e.key===KEY){st=read();render()}});
+// ---- data: recent weeks first; older weeks only when Kept or Skipped is opened ----
+const get=async f=>{const r=await fetch(f,{cache:"no-cache"});if(!r.ok)throw new Error(r.status);return r.json()};
+async function add(names){const got=(await Promise.all(names.map(n=>get("weeks/"+n+".json").catch(()=>null)))).filter(Boolean);
+ weeks=weeks.concat(got).sort((a,b)=>b.end.localeCompare(a.end));posts=weeks.flatMap(w=>w.posts);return got.length}
+async function loadOlder(){if(!older.length)return;const o=older;older=[];await add(o);if(tab!=="new")render()}
+(async()=>{try{const ix=(await get("weeks.json")).weeks;older=ix.slice(RECENT);failed=!(await add(ix.slice(0,RECENT)))&&ix.length>0}catch(e){failed=true}render()})();
+</script></body></html>

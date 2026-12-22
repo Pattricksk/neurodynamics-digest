@@ -674,6 +674,7 @@ No bro voice, no internal method labels inside the issue itself (the counts belo
   archive/graph.html         # graph view
   archive/item/<id>.html     # per-item detail pages (Zotero citation meta)
   archive/sync.js            # cross-device marks sync
+  feed/                      # swipe feed of runners-up (index.html, weeks.json, weeks/<Sunday>.json; §14a)
   archive/vendor/            # vendored d3-force (ISC)
   favicon.svg, favicon-32.png, favicon-16.png, apple-touch-icon.png   # tryptamine skeletal formula (build/favicon.py)
   robots.txt
@@ -883,7 +884,7 @@ Fix options (not applied yet; ask Patrick before changing the live site): (a) ad
 
 `site/archive/sync.js` runs on the index, shortlist, search and graph pages. It syncs Patrick's marks between browsers/devices **without any server**.
 
-- **What syncs:** the localStorage keys `ndd-archive`, `ndd-shortlist` and `ndd-search-sent`. They go to `user-state.json` on a **separate orphan branch `user-state`** of this repo, via the GitHub REST contents API:
+- **What syncs:** the localStorage keys `ndd-archive`, `ndd-shortlist` and `ndd-search-sent`. `ndd-feed` (paper-feed swipes) syncs the same way. They go to `user-state.json` on a **separate orphan branch `user-state`** of this repo, via the GitHub REST contents API:
   - load: `GET /repos/<owner>/<repo>/contents/user-state.json?ref=user-state`
   - save: `PUT` with the current `sha`, commit message "sync: user state"
   - A separate branch means sync commits never trigger Pages rebuilds and never conflict with the weekly push to `main`.
@@ -902,6 +903,14 @@ Fix options (not applied yet; ask Patrick before changing the live site): (a) ad
 - **Public visibility:** the repo is public, so the marked item ids in `user-state.json` are publicly visible. Nothing else is stored there.
 - **Automation must never touch `user-state`** (see §10).
 - **Rebuilding in a different repo:** change `REPO` (and if needed `BRANCH`/`PATH`) at the top of sync.js. Create the orphan branch once by hand, e.g. `git switch --orphan user-state && echo '{}' > user-state.json && git add . && git commit -m init && git push -u origin user-state`, then switch back to main.
+
+## 14a. Paper feed (swipe page)
+
+`site/feed/index.html` is a phone-first feed of the search's runners-up: candidates that were not featured. Swipe right or tap Keep, swipe left or tap Skip. Posts show the paper's own abstract, so nothing is written by an AI.
+
+- **Data:** `python3 tools/feed/build_feed.py <pipeline out>/<Sunday>/candidates.json`, run after the issue's archive rows are written. It writes `feed/weeks/<Sunday>.json` (at most 40 posts) and `feed/weeks.json`. Only public bibliographic fields go in; never scores or matched queries.
+- **Swipes:** localStorage `ndd-feed` = `{"swipe": {"<doi>": "keep" | "skip"}}`, synced by `archive/sync.js` (§14). Without sync, "Copy swipes" gives text to paste into chat.
+- **Use:** the weekly run reads swipes (read-only) into `feed/swipes.json` in the private newsletter root. The pipeline treats a keep as a full liked signal and a skip as a 0.4-weight disliked one, and never offers a skipped paper again.
 
 ## 15. The feedback loop
 
